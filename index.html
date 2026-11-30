@@ -41,7 +41,7 @@
       z-index: 20;
     }
 
-    .wrap { max-width: 1380px; margin: 0 auto; }
+    .wrap { max-width: 1440px; margin: 0 auto; }
 
     .top-header {
       display: flex;
@@ -490,14 +490,14 @@
     .pod-2 .pod-pts { color: #f1f5f9; border-color: rgba(203, 213, 225, 0.7); box-shadow: 0 0 10px rgba(203, 213, 225, 0.35), inset 0 0 6px rgba(203, 213, 225, 0.14); }
     .pod-3 .pod-pts { color: #fed7aa; border-color: rgba(251, 146, 60, 0.75); box-shadow: 0 0 10px rgba(251, 146, 60, 0.38), inset 0 0 6px rgba(251, 146, 60, 0.14); }
 
-    .bottom-zone { background: var(--white-board); color: var(--text-dark); padding: 12px 16px 26px; position: relative; z-index: 10; }
+    .bottom-zone { background: var(--white-board); color: var(--text-dark); padding: 10px 14px 22px; position: relative; z-index: 10; }
     .board-meta-top {
       display: grid;
       grid-template-columns: 1fr auto 1fr;
       align-items: center;
       gap: 10px;
-      margin-bottom: 10px;
-      min-height: 34px;
+      margin-bottom: 8px;
+      min-height: 32px;
       font-size: 12px;
       font-weight: 700;
       color: #64748b;
@@ -514,13 +514,13 @@
       border: 1.5px solid rgba(56, 189, 248, 0.55);
       border-radius: 12px;
       padding: 4px 8px;
-      min-height: 34px;
+      min-height: 32px;
       box-shadow: 0 4px 12px rgba(15, 23, 42, 0.14);
     }
     .event-logo-slot {
-      width: 26px;
-      height: 26px;
-      border-radius: 8px;
+      width: 24px;
+      height: 24px;
+      border-radius: 7px;
       display: inline-flex;
       align-items: center;
       justify-content: center;
@@ -533,32 +533,34 @@
     .event-logo-slot.bloodmoon { border-color: #f87171; box-shadow: 0 0 10px rgba(248, 113, 113, 0.5); background: linear-gradient(135deg, rgba(225, 29, 72, 0.32), rgba(124, 58, 237, 0.22)); }
     .event-logo-slot.storm { border-color: #facc15; box-shadow: 0 0 10px rgba(250, 204, 21, 0.45); background: linear-gradient(135deg, rgba(234, 179, 8, 0.3), rgba(30, 58, 138, 0.32)); }
     .event-logo-slot.kraken { border-color: #c084fc; box-shadow: 0 0 10px rgba(192, 132, 252, 0.5); background: linear-gradient(135deg, rgba(126, 34, 206, 0.34), rgba(6, 182, 212, 0.22)); }
-    .event-logo-slot svg { width: 19px; height: 19px; display: block; }
+    .event-logo-slot svg { width: 17px; height: 17px; display: block; }
     @keyframes eventLogoPop { 0% { transform: scale(0.5); opacity: 0; } 100% { transform: scale(1); opacity: 1; } }
 
-    .seats-columns { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; align-items: start; }
-    @media (max-width: 980px) {
+    .seats-columns { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; align-items: start; }
+    @media (max-width: 1060px) {
       .seats-columns { grid-template-columns: 1fr; }
       .board-meta-top { grid-template-columns: 1fr; justify-items: center; }
       #serverSyncInfo, #catchSummary { justify-self: center; }
     }
 
-    .seat-col { display: flex; flex-direction: column; gap: 8px; }
+    .seat-col { display: flex; flex-direction: column; gap: 5px; }
 
+    /* BARIS KURSI DIRAPATKAN AGAR TETAP SATU BARIS & PTS SEJAJAR DI KANAN */
     .seat-row {
       display: grid;
-      grid-template-columns: 44px 38px 1fr auto auto auto auto auto;
-      gap: 6px;
+      grid-template-columns: 36px 32px minmax(110px, 1fr) auto auto auto auto auto auto;
+      gap: 4px;
       align-items: center;
       background: var(--white-seat);
       border: 1px solid var(--border-light);
-      border-radius: 14px;
-      padding: 7px 10px;
-      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.03);
+      border-radius: 11px;
+      padding: 4px 7px;
+      box-shadow: 0 1px 4px rgba(15, 23, 42, 0.03);
       transition: background-color 0.35s ease, border-color 0.35s ease, box-shadow 0.35s ease;
       position: relative;
       z-index: 2;
       will-change: transform;
+      min-height: 40px;
     }
 
     .seat-row.filled { background: var(--seat-filled); border-color: var(--seat-filled-border); }
@@ -574,47 +576,49 @@
       background: #fecaca;
     }
 
-    .seat-no { font-size: 12px; font-weight: 900; background: #e2e8f0; color: #0f172a; border-radius: 8px; padding: 4px 0; text-align: center; }
-    .seat-ava { width: 36px; height: 36px; border-radius: 10px; object-fit: cover; background: #e2e8f0; cursor: pointer; }
-    .seat-meta { min-width: 0; }
-    .seat-name { font-size: 13px; font-weight: 800; color: #0f172a; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .seat-sub { display: flex; flex-wrap: wrap; align-items: center; gap: 5px; min-width: 0; font-size: 10.5px; color: var(--text-muted-dark); margin-top: 1px; }
+    .seat-no { font-size: 11px; font-weight: 900; background: #e2e8f0; color: #0f172a; border-radius: 7px; padding: 3px 0; text-align: center; }
+    .seat-ava { width: 30px; height: 30px; border-radius: 8px; object-fit: cover; background: #e2e8f0; cursor: pointer; }
+    .seat-meta { min-width: 0; line-height: 1.15; }
+    .seat-name { font-size: 12px; font-weight: 800; color: #0f172a; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .seat-sub { display: flex; flex-wrap: nowrap; align-items: center; gap: 4px; min-width: 0; font-size: 9.5px; color: var(--text-muted-dark); margin-top: 1px; overflow: hidden; }
     .seat-tt-text { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .seat-usn-tag {
-      font-size: 10px;
+      font-size: 9px;
       font-weight: 700;
       color: #475569;
-      background: rgba(255, 255, 255, 0.72);
+      background: rgba(255, 255, 255, 0.75);
       border: 1px solid rgba(148, 163, 184, 0.45);
-      border-radius: 6px;
-      padding: 0 5px;
+      border-radius: 5px;
+      padding: 0 4px;
       white-space: nowrap;
+      flex-shrink: 0;
     }
     .loc-emblem {
       display: inline-flex;
       align-items: center;
-      gap: 3px;
+      gap: 2px;
       flex-shrink: 0;
       background: #e0f2fe;
       color: #0369a1;
       border: 1px solid #bae6fd;
       border-radius: 999px;
-      padding: 1px 7px;
-      font-size: 10px;
+      padding: 0 5px;
+      font-size: 9px;
       font-weight: 800;
       white-space: nowrap;
     }
-    .seat-empty { color: #94a3b8; font-style: italic; font-weight: 600; }
+    .seat-empty { color: #94a3b8; font-style: italic; font-weight: 600; font-size: 11.5px; }
 
     .binob-btn {
-      font-size: 10px;
+      font-size: 9.5px;
       font-weight: 900;
-      padding: 4px 7px;
-      border-radius: 8px;
+      padding: 3px 5px;
+      border-radius: 7px;
       user-select: none;
       position: relative;
       z-index: 3;
-      letter-spacing: 0.3px;
+      letter-spacing: 0.2px;
+      white-space: nowrap;
     }
     .binob-bin { background: #dbeafe; border-color: #3b82f6; color: #1d4ed8; }
     .binob-ob { background: #fae8ff; border-color: #c026d3; color: #86198f; }
@@ -622,47 +626,48 @@
     .srv-badge {
       display: inline-flex;
       align-items: center;
-      gap: 4px;
-      font-size: 10px;
+      gap: 3px;
+      font-size: 9.5px;
       font-weight: 800;
-      padding: 4px 7px;
-      border-radius: 8px;
+      padding: 3px 5px;
+      border-radius: 7px;
       white-space: nowrap;
       user-select: none;
       position: relative;
       z-index: 3;
     }
     .srv-online { background: #dcfce7; color: #15803d; border: 1px solid #4ade80; }
-    .srv-online::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: #16a34a; box-shadow: 0 0 6px #16a34a; }
+    .srv-online::before { content: ""; width: 5px; height: 5px; border-radius: 50%; background: #16a34a; box-shadow: 0 0 5px #16a34a; }
     .srv-offline { background: #f1f5f9; color: #94a3b8; border: 1px solid #e2e8f0; }
-    .srv-offline::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: #cbd5e1; }
+    .srv-offline::before { content: ""; width: 5px; height: 5px; border-radius: 50%; background: #cbd5e1; }
 
-    .add-btn { font-size: 11.5px; font-weight: 900; padding: 5px 9px; border-radius: 8px; background: #0284c7; border-color: #0369a1; color: #fff; position: relative; z-index: 3; }
+    .add-btn { font-size: 10px; font-weight: 900; padding: 3px 6px; border-radius: 7px; background: #0284c7; border-color: #0369a1; color: #fff; position: relative; z-index: 3; white-space: nowrap; }
     .add-btn.has-player { background: #475569; border-color: #334155; }
 
-    .pay-btn { font-size: 11px; font-weight: 800; padding: 5px 8px; border-radius: 8px; user-select: none; position: relative; z-index: 3; }
+    .pay-btn { font-size: 9.5px; font-weight: 800; padding: 3px 6px; border-radius: 7px; user-select: none; position: relative; z-index: 3; white-space: nowrap; }
     .pay-wait { background: #fef3c7; border-color: #f59e0b; color: #92400e; }
     .pay-oke { background: #16a34a; border-color: #15803d; color: #fff; }
 
     .friend-box {
-      display: inline-flex; align-items: center; gap: 4px; font-size: 11px; font-weight: 700;
-      background: #ffffff; color: #0f172a; border: 1px solid #cbd5e1; border-radius: 8px;
-      padding: 4px 7px; cursor: pointer; user-select: none; position: relative; z-index: 3;
+      display: inline-flex; align-items: center; gap: 3px; font-size: 9.5px; font-weight: 700;
+      background: #ffffff; color: #0f172a; border: 1px solid #cbd5e1; border-radius: 7px;
+      padding: 3px 5px; cursor: pointer; user-select: none; position: relative; z-index: 3; white-space: nowrap;
     }
     .friend-box.checked { background: #e0f2fe; border-color: #0284c7; color: #0369a1; }
-    .friend-box input { margin: 0; cursor: pointer; accent-color: #0284c7; }
+    .friend-box input { margin: 0; width: 11px; height: 11px; cursor: pointer; accent-color: #0284c7; }
 
     .seat-pts {
-      font-size: 13px;
+      font-size: 11.5px;
       font-weight: 900;
       color: #e0f2fe;
       background: linear-gradient(135deg, #0369a1, #2563eb);
       border: 1.5px solid #7dd3fc;
-      border-radius: 10px;
-      padding: 4px 8px;
-      min-width: 62px;
+      border-radius: 8px;
+      padding: 3px 6px;
+      min-width: 52px;
       text-align: center;
-      box-shadow: 0 0 12px rgba(56, 189, 248, 0.45), inset 0 0 6px rgba(255, 255, 255, 0.22);
+      white-space: nowrap;
+      box-shadow: 0 0 10px rgba(56, 189, 248, 0.38), inset 0 0 5px rgba(255, 255, 255, 0.2);
     }
     .seat-pts.zero-pts { color: #64748b; background: #f1f5f9; border-color: #cbd5e1; box-shadow: none; }
 
@@ -1230,6 +1235,8 @@
     let editingIdx = null;
     let modalBinObValue = "BIN";
     let announcedMarks = new Set();
+    let playedMainTenSec = new Set();
+    let playedLeleTenSec = new Set();
     let startOverlayTimer = null;
     let finaleShownForSession = false;
 
@@ -1273,6 +1280,35 @@
         osc.start(t);
         osc.stop(t + duration + 0.01);
       } catch (_) {}
+    }
+
+    // Nada "ting-ting" dramatis di 10 detik terakhir (semua waktu)
+    function playDramaticTingTing(secLeft) {
+      if (!voiceOn) return;
+      const pitchBoost = 1 + ((10 - Math.min(10, Math.max(1, secLeft))) * 0.03);
+      playTone(1174.66 * pitchBoost, 0.14, "sine", 0.16, 0);
+      playTone(1760.0 * pitchBoost, 0.24, "triangle", 0.15, 0.07);
+      if (secLeft === 10 || secLeft <= 3) {
+        playTone(2349.32, 0.28, "sine", 0.12, 0.15);
+      }
+    }
+
+    // Suara ketika sesi LELE dimulai
+    function playLeleStartSound() {
+      if (!voiceOn) return;
+      [587.33, 783.99, 1046.5, 1318.5].forEach((freq, idx) => {
+        playTone(freq, idx === 3 ? 0.28 : 0.12, idx === 3 ? "triangle" : "sine", 0.14, idx * 0.07);
+      });
+      speakFriendly("Sesi lele dimulai!", true);
+    }
+
+    // Suara ketika sesi LELE mencapai 0 detik (close/selesai)
+    function playLeleEndCloseSound() {
+      if (!voiceOn) return;
+      [1046.5, 783.99, 587.33, 440.0].forEach((freq, idx) => {
+        playTone(freq, idx === 3 ? 0.34 : 0.14, idx % 2 === 0 ? "sine" : "triangle", 0.15, idx * 0.09);
+      });
+      speakFriendly("Waktu lele habis, sesi ditutup!", true);
     }
 
     function playButtonClickTone(kind = "default") {
@@ -1671,7 +1707,17 @@
     }
 
     function checkCountdownAlerts(rem) {
-      if (timerState.status !== "RUNNING" || timerState.phase === "EXTRA_TIME") return;
+      if (timerState.status !== "RUNNING") return;
+
+      if (rem >= 1 && rem <= 10) {
+        const markKey = `${timerState.phase || "MAIN"}_${rem}`;
+        if (!playedMainTenSec.has(markKey)) {
+          playedMainTenSec.add(markKey);
+          playDramaticTingTing(rem);
+        }
+      }
+
+      if (timerState.phase === "EXTRA_TIME") return;
       const marks = [
         { sec: 10 * 60, msg: "Perhatian! Waktu tersisa 10 menit lagi ya!" },
         { sec: 5 * 60, msg: "Semangat! Sisa waktu tinggal 5 menit!" },
@@ -1963,9 +2009,16 @@
         const endMs = Number(leleState.endTimeMs) || (Date.now() + rem * 1000);
         rem = Math.max(0, Math.ceil((endMs - Date.now()) / 1000));
         leleState.remainingSec = rem;
+
+        if (rem >= 1 && rem <= 10 && !playedLeleTenSec.has(rem)) {
+          playedLeleTenSec.add(rem);
+          playDramaticTingTing(rem);
+        }
+
         if (rem <= 0) {
           leleState.running = false;
           leleState.endTimeMs = 0;
+          playLeleEndCloseSound();
         }
       }
 
@@ -1989,6 +2042,7 @@
     };
     document.getElementById("btnLeleApplyStart").onclick = () => {
       const dur = Math.max(1, Number(document.getElementById("leleDurInput").value) || 30);
+      playedLeleTenSec.clear();
       leleState.durationSec = dur;
       leleState.remainingSec = dur;
       leleState.endTimeMs = Date.now() + dur * 1000;
@@ -1999,9 +2053,11 @@
       leleState.nb = document.getElementById("leleNbInput").value.trim();
       leleState.note = document.getElementById("leleNoteInput").value.trim() || "-";
       renderLelePopup();
+      playLeleStartSound();
     };
     document.getElementById("btnLeleReset").onclick = () => {
       const dur = Math.max(1, Number(document.getElementById("leleDurInput").value) || Number(leleState.durationSec) || 30);
+      playedLeleTenSec.clear();
       leleState.running = false;
       leleState.durationSec = dur;
       leleState.remainingSec = dur;
@@ -2291,6 +2347,7 @@
       if (!Number.isNaN(val) && val > 0) {
         const sec = Math.round(val * 60);
         announcedMarks.clear();
+        playedMainTenSec.clear();
         finaleShownForSession = false;
         timerState = {
           status: "IDLE",
@@ -2348,6 +2405,7 @@
       const dur = Number(timerState.durationSec) || 70 * 60;
       const extraSec = getConfiguredExtraSec();
       announcedMarks.clear();
+      playedMainTenSec.clear();
       lastTop1Key = "";
       finaleShownForSession = false;
       clearAllCatchCards();
@@ -2568,6 +2626,7 @@
         if (rem <= 0) {
           const extraSec = Math.max(0, Number(timerState.extraDurationSec) || 0);
           if (timerState.phase !== "EXTRA_TIME" && extraSec > 0) {
+            playedMainTenSec.clear();
             timerState = {
               ...timerState,
               status: "RUNNING",
