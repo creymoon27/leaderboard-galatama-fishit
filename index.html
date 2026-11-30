@@ -41,7 +41,7 @@
       z-index: 20;
     }
 
-    .wrap { max-width: 1340px; margin: 0 auto; }
+    .wrap { max-width: 1380px; margin: 0 auto; }
 
     .top-header {
       display: flex;
@@ -55,13 +55,32 @@
       padding: 12px 16px;
     }
 
+    .title-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 6px;
+    }
+
     .main-title {
-      margin: 0 0 6px;
+      margin: 0;
       font-size: 24px;
       font-weight: 900;
       letter-spacing: 1px;
       color: #ffffff;
     }
+
+    .quick-hdr-btn {
+      padding: 4px 10px;
+      font-size: 11px;
+      font-weight: 900;
+      border-radius: 8px;
+      letter-spacing: 0.4px;
+    }
+    .btn-quick-htm { background: #0369a1; border-color: #38bdf8; color: #e0f2fe; }
+    .btn-quick-lele { background: #7e22ce; border-color: #d8b4fe; color: #faf5ff; }
+    .btn-quick-lele.active { background: #c026d3; border-color: #f5d0fe; box-shadow: 0 0 12px rgba(217, 70, 239, 0.55); }
 
     .meta-pills { display: flex; flex-wrap: wrap; gap: 7px; align-items: center; }
 
@@ -80,34 +99,52 @@
 
     .timer-panel { display: flex; flex-wrap: wrap; align-items: center; gap: 7px; }
 
+    .clock-group {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #10131d;
+      border: 1.5px solid rgba(192, 132, 252, 0.55);
+      border-radius: 12px;
+      padding: 4px 10px;
+    }
+
     .clock-box {
       font-size: 22px;
       font-weight: 900;
       font-variant-numeric: tabular-nums;
-      background: #10131d;
-      border: 1.5px solid rgba(192, 132, 252, 0.55);
       color: #ffffff;
-      padding: 5px 14px;
-      border-radius: 12px;
-      min-width: 98px;
+      min-width: 82px;
       text-align: center;
       transition: all 0.25s ease;
     }
     .clock-box.urgent {
-      border-color: #ef4444;
       color: #fecaca;
-      background: rgba(153, 27, 27, 0.45);
       animation: urgentClockPulse 0.95s ease-in-out infinite;
     }
-    .clock-box.ended {
-      border-color: #f43f5e;
-      color: #fda4af;
-      background: rgba(136, 19, 55, 0.45);
-    }
+    .clock-box.ended { color: #fda4af; }
     @keyframes urgentClockPulse {
-      0%, 100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.55); }
-      50% { transform: scale(1.04); box-shadow: 0 0 18px 3px rgba(239, 68, 68, 0.75); }
+      0%, 100% { transform: scale(1); text-shadow: 0 0 0 rgba(239, 68, 68, 0); }
+      50% { transform: scale(1.04); text-shadow: 0 0 12px rgba(239, 68, 68, 0.85); }
     }
+
+    .extra-time-box {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      background: rgba(30, 41, 59, 0.9);
+      border: 1px solid rgba(251, 191, 36, 0.45);
+      border-radius: 8px;
+      padding: 2px 7px;
+      line-height: 1.1;
+    }
+    .extra-time-box.active-et {
+      background: rgba(146, 64, 14, 0.65);
+      border-color: #fbbf24;
+      box-shadow: 0 0 10px rgba(251, 191, 36, 0.45);
+    }
+    .extra-time-lbl { font-size: 9px; font-weight: 800; color: #fcd34d; letter-spacing: 0.3px; }
+    .extra-time-val { font-size: 12px; font-weight: 900; font-variant-numeric: tabular-nums; color: #fef3c7; }
 
     .state-badge {
       font-size: 10.5px;
@@ -118,6 +155,7 @@
     }
     .st-idle { background: #334155; color: #e2e8f0; }
     .st-run { background: rgba(34, 197, 94, 0.2); color: #4ade80; border: 1px solid #22c55e; }
+    .st-et { background: rgba(251, 191, 36, 0.25); color: #fde047; border: 1px solid #f59e0b; }
     .st-pause { background: rgba(245, 158, 11, 0.2); color: #fbbf24; border: 1px solid #f59e0b; }
     .st-end { background: rgba(244, 63, 94, 0.25); color: #fda4af; border: 1px solid #f43f5e; }
 
@@ -186,6 +224,81 @@
       font-size: 11px;
       text-align: center;
     }
+
+    /* POPUP LELE MANDIRI DI TENGAH LAYAR & UKURAN DIPERBESAR */
+    .lele-overlay-card {
+      position: fixed;
+      left: 50%;
+      top: 50%;
+      transform: translate(-50%, -50%);
+      width: 450px;
+      max-width: calc(100vw - 28px);
+      background: linear-gradient(155deg, rgba(24, 18, 46, 0.98), rgba(15, 23, 42, 0.98));
+      border: 2.5px solid #d8b4fe;
+      border-radius: 22px;
+      padding: 18px 20px;
+      color: #f8fafc;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.72), 0 0 32px rgba(192, 132, 252, 0.45);
+      z-index: 1050;
+      display: none;
+      flex-direction: column;
+      gap: 11px;
+    }
+    .lele-overlay-card.open { display: flex; }
+    .lele-top-bar { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+    .lele-title { font-size: 18px; font-weight: 900; letter-spacing: 1px; color: #f3e8ff; }
+    .lele-timer-badge {
+      font-size: 26px;
+      font-weight: 900;
+      font-variant-numeric: tabular-nums;
+      background: #0f172a;
+      border: 2px solid #a855f7;
+      color: #f3e8ff;
+      padding: 5px 14px;
+      border-radius: 12px;
+    }
+    .lele-timer-badge.danger {
+      background: #7f1d1d;
+      border-color: #ef4444;
+      color: #fecaca;
+      box-shadow: 0 0 22px rgba(239, 68, 68, 0.92);
+      animation: urgentClockPulse 0.75s ease-in-out infinite;
+    }
+    .lele-stats-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      text-align: center;
+    }
+    .lele-stat-box {
+      background: rgba(30, 41, 59, 0.9);
+      border: 1px solid rgba(148, 163, 184, 0.3);
+      border-radius: 12px;
+      padding: 9px 6px;
+    }
+    .lele-stat-lbl { font-size: 11px; font-weight: 800; color: #94a3b8; }
+    .lele-stat-val { font-size: 17px; font-weight: 900; color: #7dd3fc; margin-top: 3px; }
+    .lele-note-box {
+      background: rgba(88, 28, 135, 0.42);
+      border: 1.5px dashed rgba(216, 180, 254, 0.65);
+      border-radius: 12px;
+      padding: 9px 12px;
+      font-size: 13.5px;
+      font-weight: 800;
+      color: #fae8ff;
+      text-align: center;
+    }
+    .lele-form-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+      margin-top: 4px;
+      padding-top: 10px;
+      border-top: 1px solid rgba(148, 163, 184, 0.22);
+    }
+    .lele-form-grid label { font-size: 11px; font-weight: 700; color: #cbd5e1; display: block; margin-bottom: 3px; }
+    .lele-form-grid input { width: 100%; padding: 6px 9px; font-size: 12px; }
+    .lele-ctrls { display: flex; flex-wrap: wrap; gap: 7px; justify-content: flex-end; margin-top: 4px; }
 
     .player-picker-wrap { position: relative; display: inline-flex; align-items: center; gap: 4px; }
     .arrow-pick-btn { padding: 3px 8px; font-size: 11px; font-weight: 900; background: #3b4266; border-color: #94a3b8; color: #fff; }
@@ -445,27 +558,38 @@
       transition: background-color 0.35s ease, border-color 0.35s ease, box-shadow 0.35s ease;
       position: relative;
       z-index: 2;
+      will-change: transform;
     }
 
     .seat-row.filled { background: var(--seat-filled); border-color: var(--seat-filled-border); }
 
-    .seat-row.rank-up-green { animation: rowUpGreen 1.45s cubic-bezier(0.22, 1, 0.36, 1); }
-    .seat-row.rank-down-red { animation: rowDownRed 1.45s cubic-bezier(0.22, 1, 0.36, 1); }
-    @keyframes rowUpGreen {
-      0% { background: #bbf7d0; border-color: #16a34a; box-shadow: 0 0 0 4px rgba(34, 197, 94, 0.38); }
-      100% { background: var(--seat-filled); border-color: var(--seat-filled-border); box-shadow: 0 2px 6px rgba(15, 23, 42, 0.03); }
+    .seat-row.rank-moving-up {
+      z-index: 14 !important;
+      box-shadow: 0 14px 28px rgba(22, 163, 74, 0.38), 0 0 0 2px #16a34a;
+      background: #bbf7d0;
     }
-    @keyframes rowDownRed {
-      0% { background: #fecaca; border-color: #dc2626; box-shadow: 0 0 0 4px rgba(239, 68, 68, 0.38); }
-      100% { background: var(--white-seat); border-color: var(--border-light); box-shadow: 0 2px 6px rgba(15, 23, 42, 0.03); }
+    .seat-row.rank-moving-down {
+      z-index: 12 !important;
+      box-shadow: 0 14px 28px rgba(220, 38, 38, 0.34), 0 0 0 2px #dc2626;
+      background: #fecaca;
     }
 
     .seat-no { font-size: 12px; font-weight: 900; background: #e2e8f0; color: #0f172a; border-radius: 8px; padding: 4px 0; text-align: center; }
     .seat-ava { width: 36px; height: 36px; border-radius: 10px; object-fit: cover; background: #e2e8f0; cursor: pointer; }
     .seat-meta { min-width: 0; }
     .seat-name { font-size: 13px; font-weight: 800; color: #0f172a; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .seat-sub { display: flex; align-items: center; gap: 6px; min-width: 0; font-size: 11px; color: var(--text-muted-dark); margin-top: 1px; }
+    .seat-sub { display: flex; flex-wrap: wrap; align-items: center; gap: 5px; min-width: 0; font-size: 10.5px; color: var(--text-muted-dark); margin-top: 1px; }
     .seat-tt-text { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .seat-usn-tag {
+      font-size: 10px;
+      font-weight: 700;
+      color: #475569;
+      background: rgba(255, 255, 255, 0.72);
+      border: 1px solid rgba(148, 163, 184, 0.45);
+      border-radius: 6px;
+      padding: 0 5px;
+      white-space: nowrap;
+    }
     .loc-emblem {
       display: inline-flex;
       align-items: center;
@@ -482,6 +606,19 @@
     }
     .seat-empty { color: #94a3b8; font-style: italic; font-weight: 600; }
 
+    .binob-btn {
+      font-size: 10px;
+      font-weight: 900;
+      padding: 4px 7px;
+      border-radius: 8px;
+      user-select: none;
+      position: relative;
+      z-index: 3;
+      letter-spacing: 0.3px;
+    }
+    .binob-bin { background: #dbeafe; border-color: #3b82f6; color: #1d4ed8; }
+    .binob-ob { background: #fae8ff; border-color: #c026d3; color: #86198f; }
+
     .srv-badge {
       display: inline-flex;
       align-items: center;
@@ -492,6 +629,8 @@
       border-radius: 8px;
       white-space: nowrap;
       user-select: none;
+      position: relative;
+      z-index: 3;
     }
     .srv-online { background: #dcfce7; color: #15803d; border: 1px solid #4ade80; }
     .srv-online::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: #16a34a; box-shadow: 0 0 6px #16a34a; }
@@ -527,23 +666,41 @@
     }
     .seat-pts.zero-pts { color: #64748b; background: #f1f5f9; border-color: #cbd5e1; box-shadow: none; }
 
-    .catch-popup {
-      position: fixed; left: 50%; top: 50%;
-      transform: translate(-50%, -50%) scale(0.95);
-      width: 370px; max-width: calc(100vw - 32px);
-      background: rgba(21, 24, 36, 0.74);
-      backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
-      color: #fff; border: 2px solid rgba(192, 132, 252, 0.85);
-      border-radius: 18px; padding: 14px 16px;
-      display: none; gap: 12px; align-items: center;
-      z-index: 999; pointer-events: none; opacity: 0;
-      transition: opacity 0.2s ease, transform 0.2s ease;
+    /* POPUP NOTIF BERTUMPUK (LAYER STACK) */
+    .catch-stack-container {
+      position: fixed;
+      left: 50%;
+      top: 50%;
+      transform: translate(-50%, -50%);
+      width: 380px;
+      max-width: calc(100vw - 32px);
+      height: 118px;
+      z-index: 999;
+      pointer-events: none;
     }
-    .catch-popup.show { display: flex; opacity: 1; transform: translate(-50%, -50%) scale(1); }
+
+    .catch-stack-card {
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 0;
+      background: rgba(21, 24, 36, 0.88);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      color: #fff;
+      border: 2px solid rgba(192, 132, 252, 0.85);
+      border-radius: 18px;
+      padding: 12px 15px;
+      display: flex;
+      gap: 12px;
+      align-items: center;
+      transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.26s ease;
+    }
+
     .pop-img {
-      width: 62px; height: 62px; border-radius: 12px;
-      background: rgba(15, 23, 42, 0.65); display: flex;
-      align-items: center; justify-content: center; overflow: hidden; flex-shrink: 0; font-size: 26px;
+      width: 58px; height: 58px; border-radius: 12px;
+      background: rgba(15, 23, 42, 0.72); display: flex;
+      align-items: center; justify-content: center; overflow: hidden; flex-shrink: 0; font-size: 25px;
     }
     .pop-img img { width: 100%; height: 100%; object-fit: contain; }
 
@@ -604,13 +761,14 @@
     }
 
     .modal-bg {
-      position: fixed; inset: 0; background: rgba(15, 23, 42, 0.65);
-      display: none; align-items: center; justify-content: center; z-index: 1000; padding: 16px;
+      position: fixed; inset: 0; background: rgba(15, 23, 42, 0.72);
+      display: none; align-items: center; justify-content: center; z-index: 1100; padding: 16px;
     }
     .modal-bg.show { display: flex; }
     .modal-box {
-      background: #1e2235; color: #f8fafc; border: 1px solid var(--border-dark);
+      background: #1e2235; color: #f8fafc; border: 1.5px solid rgba(125, 211, 252, 0.45);
       border-radius: 18px; padding: 18px; width: 420px; max-width: 100%;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.65);
     }
     .modal-box.center { text-align: center; width: 350px; }
     .f-group { margin-bottom: 10px; }
@@ -626,10 +784,17 @@
       border-radius: 12px;
       padding: 10px;
       margin-top: 8px;
-      min-height: 98px;
+      min-height: 106px;
+    }
+    .rbx-preview-col {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
     }
     .rbx-live-img {
-      width: 66px;
+      width: 68px;
       height: 82px;
       border-radius: 10px;
       background: rgba(30, 41, 59, 0.8);
@@ -637,9 +802,15 @@
       align-items: center;
       justify-content: center;
       overflow: hidden;
-      flex-shrink: 0;
     }
     .rbx-live-img img { max-width: 100%; max-height: 100%; width: auto; height: auto; object-fit: contain; }
+    .modal-binob-toggle {
+      padding: 3px 10px;
+      font-size: 10.5px;
+      font-weight: 900;
+      border-radius: 8px;
+      width: 100%;
+    }
     .rbx-live-meta { flex: 1; min-width: 0; }
     .rbx-live-display { font-size: 14px; font-weight: 900; color: #ffffff; }
     .rbx-live-sub { font-size: 11px; color: #7dd3fc; margin-top: 2px; }
@@ -661,7 +832,11 @@
     <div class="wrap">
       <div class="top-header">
         <div>
-          <h1 class="main-title">GALATAMA</h1>
+          <div class="title-row">
+            <h1 class="main-title">GALATAMA</h1>
+            <button type="button" id="btnQuickHtm" class="quick-hdr-btn btn-quick-htm">HTM</button>
+            <button type="button" id="btnQuickLele" class="quick-hdr-btn btn-quick-lele">LELE</button>
+          </div>
           <div class="meta-pills">
             <span class="pill htm" id="pillHtm">HTM: R10</span>
             <span class="pill note" id="pillNote">X8 - 70 MENIT</span>
@@ -671,8 +846,15 @@
 
         <div class="timer-panel">
           <span id="stateBadge" class="state-badge st-idle">BELUM BERJALAN</span>
-          <div id="clockDisplay" class="clock-box">70:00</div>
-          <input id="timeSetInput" type="text" value="70" style="width:68px;text-align:center;" />
+          <div class="clock-group">
+            <div id="clockDisplay" class="clock-box">70:00</div>
+            <div id="extraTimeBox" class="extra-time-box" title="Extra Time (otomatis jalan jika > 0 saat Waktu Utama habis)">
+              <span class="extra-time-lbl">EXTRA</span>
+              <span id="extraTimeDisplay" class="extra-time-val">05:00</span>
+            </div>
+          </div>
+          <input id="timeSetInput" type="text" value="70" title="Waktu Utama (menit)" style="width:56px;text-align:center;" />
+          <input id="extraTimeSetInput" type="number" value="5" min="0" title="Extra Time (menit, 0 = tanpa extra time)" style="width:52px;text-align:center;" />
           <button type="button" id="btnSetClock">Set</button>
           <button type="button" id="btnStart" class="btn-start">Start</button>
           <button type="button" id="btnPause" class="btn-pause">Jeda</button>
@@ -785,7 +967,7 @@
   <div class="bottom-zone">
     <div class="wrap">
       <div class="board-meta-top">
-        <span id="serverSyncInfo">Server Update: Kontrol Manual</span>
+        <span id="serverSyncInfo">Server Update: BIN/OB + Kontrol Manual</span>
         <div id="activeEventsDock" class="active-events-dock" title="Event Aktif (Maks. 5 Logo)"></div>
         <span id="catchSummary">0 Tangkapan</span>
       </div>
@@ -796,15 +978,74 @@
     </div>
   </div>
 
-  <div id="catchPopup" class="catch-popup">
-    <div class="pop-img" id="popImgBox">🐟</div>
-    <div style="flex:1;min-width:0;">
-      <div id="popPlayer" style="font-weight:900;font-size:14px;">-</div>
-      <div id="popFish" style="font-size:12px;color:#e2e8f0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">-</div>
-      <div id="popPts" style="font-weight:900;font-size:15px;color:#4ade80;">+0 pts</div>
-      <div id="popMeta" style="font-size:11px;color:#cbd5e1;">Weight: - | Chance: -</div>
+  <!-- POPUP LELE MANDIRI DI TENGAH -->
+  <div id="lelePopupCard" class="lele-overlay-card">
+    <div class="lele-top-bar">
+      <span class="lele-title">🐟 SESI LELE KURSI</span>
+      <span id="leleClockDisplay" class="lele-timer-badge">00:30</span>
+    </div>
+    <div class="lele-stats-grid">
+      <div class="lele-stat-box">
+        <div class="lele-stat-lbl">BIN</div>
+        <div id="leleDispBin" class="lele-stat-val">-</div>
+      </div>
+      <div class="lele-stat-box">
+        <div class="lele-stat-lbl">OB</div>
+        <div id="leleDispOb" class="lele-stat-val">-</div>
+      </div>
+      <div class="lele-stat-box">
+        <div class="lele-stat-lbl">KELIPATAN / NB</div>
+        <div id="leleDispNb" class="lele-stat-val">-</div>
+      </div>
+    </div>
+    <div id="leleDispNote" class="lele-note-box">Keterangan: BIN Extra time +10 menit</div>
+
+    <div class="lele-form-grid">
+      <div>
+        <label>Durasi (detik)</label>
+        <input type="number" id="leleDurInput" value="30" min="1" />
+      </div>
+      <div>
+        <label>BIN</label>
+        <input type="text" id="leleBinInput" placeholder="Misal: 50" />
+      </div>
+      <div>
+        <label>OB</label>
+        <input type="text" id="leleObInput" placeholder="Misal: 10" />
+      </div>
+      <div>
+        <label>Kelipatan / NB</label>
+        <input type="text" id="leleNbInput" placeholder="Misal: 5" />
+      </div>
+      <div style="grid-column: span 2;">
+        <label>Keterangan</label>
+        <input type="text" id="leleNoteInput" value="BIN Extra time +10 menit" placeholder="Tulis keterangan bebas..." />
+      </div>
+    </div>
+    <div class="lele-ctrls">
+      <button type="button" id="btnLeleApplyStart" class="btn-start" style="padding:5px 11px;font-size:11.5px;">Set &amp; Mulai</button>
+      <button type="button" id="btnLeleReset" style="padding:5px 11px;font-size:11.5px;">Reset</button>
+      <button type="button" id="btnLeleClose" class="btn-reset" style="padding:5px 11px;font-size:11.5px;">Tutup</button>
     </div>
   </div>
+
+  <!-- MODAL QUICK HTM -->
+  <div id="htmModal" class="modal-bg">
+    <div class="modal-box" style="width:340px;">
+      <div style="font-weight:900;font-size:15px;margin-bottom:10px;">Atur HTM Galatama</div>
+      <div class="f-group">
+        <label>Nominal / Teks HTM</label>
+        <input type="text" id="quickHtmInput" placeholder="Contoh: R10" />
+      </div>
+      <div class="m-actions">
+        <button type="button" id="btnCloseHtmModal">Batal</button>
+        <button type="button" id="btnSaveHtmModal" class="btn-start">Simpan HTM</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- STACK NOTIFIKASI TANGKAPAN BERTUMPUK -->
+  <div id="catchStackContainer" class="catch-stack-container"></div>
 
   <div id="grandFinale" class="grand-finale">
     <div class="finale-rays"></div>
@@ -827,8 +1068,11 @@
       </div>
 
       <div class="rbx-live-box">
-        <div class="rbx-live-img" id="rbxPreviewImgWrap">
-          <span style="font-size:10px;color:#64748b;">Avatar</span>
+        <div class="rbx-preview-col">
+          <div class="rbx-live-img" id="rbxPreviewImgWrap">
+            <span style="font-size:10px;color:#64748b;">Avatar</span>
+          </div>
+          <button type="button" id="btnModalBinObToggle" class="modal-binob-toggle binob-bin">BIN</button>
         </div>
         <div class="rbx-live-meta">
           <div class="rbx-live-display" id="rbxPreviewDisplay">Belum ada preview</div>
@@ -958,13 +1202,33 @@
     let seatSlots = Array.from({ length: TOTAL_SEATS }, () => null);
     let sessionMeta = { htm: "R10", note: "X8 - 70 MENIT", map: "Tropical Grove" };
     let pointRules = { legendary: 1, mythical: 2, secret: 5, forgottens: 10, big: 1, shiny: 1, mutation: 2 };
-    let timerState = { status: "IDLE", durationSec: 70 * 60, endTimeMs: 0, remainingSec: 70 * 60 };
+    let timerState = {
+      status: "IDLE",
+      phase: "MAIN",
+      durationSec: 70 * 60,
+      extraDurationSec: 5 * 60,
+      endTimeMs: 0,
+      remainingSec: 70 * 60
+    };
     let totalCatches = 0;
+
+    let leleState = {
+      open: false,
+      running: false,
+      durationSec: 30,
+      remainingSec: 30,
+      endTimeMs: 0,
+      bin: "",
+      ob: "",
+      nb: "",
+      note: "BIN Extra time +10 menit"
+    };
 
     let voiceOn = true;
     let lastTop1Key = "";
     let prevRankByKey = new Map();
     let editingIdx = null;
+    let modalBinObValue = "BIN";
     let announcedMarks = new Set();
     let startOverlayTimer = null;
     let finaleShownForSession = false;
@@ -972,95 +1236,159 @@
     let catchesChildAddedInitialized = false;
     let processedCatchKeys = new Set();
     let recentCatchFingerprints = new Map();
-    let catchQueue = [];
-    let isShowingCatch = false;
-    let popupHideTimer = null;
-    let popupNextTimer = null;
+    let stackedCards = [];
+    let stackSeq = 0;
 
     let lockedVoice = null;
-    let speechDebounceTimer = null;
-    let lastSpeakAt = 0;
+    let speechQueue = [];
+    let isSpeakingNow = false;
+    let lastSpeakStartedAt = 0;
 
     let rbxLookupTimer = null;
     let livePickedRobloxProfile = null;
     let lookupSeq = 0;
 
-    function resolveFriendlyVoice() {
-      if (!("speechSynthesis" in window)) return null;
-      const voices = window.speechSynthesis.getVoices() || [];
-      if (!voices.length) return lockedVoice;
-
-      const isMaleOrRobot = (v) =>
-        /\b(male|man|david|mark|daniel|arthur|fred|alex|jorge|diego|robot|whisper|ravi)\b/i.test(`${v.name} ${v.voiceURI}`);
-
-      const femaleHints = /\b(female|woman|girl|zira|aria|samantha|victoria|hazel|susan|lina|ayu|damayanti|google indonesia|indonesia)\b/i;
-
-      const idFemale = voices.find((v) => /id/i.test(v.lang) && femaleHints.test(v.name) && !isMaleOrRobot(v));
-      if (idFemale) return idFemale;
-
-      const idAnyNonMale = voices.find((v) => /id/i.test(v.lang) && !isMaleOrRobot(v));
-      if (idAnyNonMale) return idAnyNonMale;
-
-      const anyFriendlyFemale = voices.find((v) => femaleHints.test(v.name) && !isMaleOrRobot(v));
-      if (anyFriendlyFemale) return anyFriendlyFemale;
-
-      const anyNonMale = voices.find((v) => !isMaleOrRobot(v));
-      return anyNonMale || voices[0] || null;
-    }
-
-    if ("speechSynthesis" in window) {
-      window.speechSynthesis.onvoiceschanged = () => { lockedVoice = resolveFriendlyVoice(); };
-    }
-
     function getAudioCtx() {
       const Ctx = window.AudioContext || window.webkitAudioContext;
       if (!Ctx) return null;
       if (!getAudioCtx.ctx) getAudioCtx.ctx = new Ctx();
-      if (getAudioCtx.ctx.state === "suspended") getAudioCtx.ctx.resume();
+      if (getAudioCtx.ctx.state === "suspended") getAudioCtx.ctx.resume().catch(() => {});
       return getAudioCtx.ctx;
+    }
+
+    function playTone(freq, duration = 0.08, type = "sine", vol = 0.07, delay = 0) {
+      if (!voiceOn) return;
+      try {
+        const ctx = getAudioCtx();
+        if (!ctx) return;
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = type;
+        const t = ctx.currentTime + delay;
+        osc.frequency.setValueAtTime(freq, t);
+        gain.gain.setValueAtTime(vol, t);
+        gain.gain.exponentialRampToValueAtTime(0.0008, t + duration);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(t);
+        osc.stop(t + duration + 0.01);
+      } catch (_) {}
+    }
+
+    function playButtonClickTone(kind = "default") {
+      if (kind === "positive" || kind === "on") {
+        playTone(740, 0.06, "sine", 0.06, 0);
+        playTone(987.77, 0.08, "sine", 0.06, 0.055);
+      } else if (kind === "negative" || kind === "off" || kind === "reset") {
+        playTone(523.25, 0.07, "triangle", 0.06, 0);
+        playTone(392.0, 0.09, "triangle", 0.06, 0.06);
+      } else {
+        playTone(659.25, 0.05, "sine", 0.05, 0);
+      }
+    }
+
+    document.addEventListener("click", (e) => {
+      const btn = e.target.closest("button");
+      if (!btn || btn.disabled) return;
+      if (btn.id === "btnStart" || btn.id === "btnResume" || btn.classList.contains("btn-start") || btn.id === "btnSetServerOn") {
+        playButtonClickTone("positive");
+      } else if (btn.id === "btnReset" || btn.id === "btnResetPlayers" || btn.classList.contains("btn-reset") || btn.classList.contains("btn-reset-players") || btn.id === "btnSetServerOff") {
+        playButtonClickTone("negative");
+      } else {
+        playButtonClickTone("default");
+      }
+    });
+
+    function isIndonesianVoice(v) {
+      return /\b(id[-_]?id|indonesian|indonesia|damayanti|google indonesia)\b/i.test(`${v.lang || ""} ${v.name || ""}`);
+    }
+
+    function resolveIndonesianVoice() {
+      if (!("speechSynthesis" in window)) return null;
+      const voices = window.speechSynthesis.getVoices() || [];
+      if (!voices.length) return lockedVoice;
+
+      const blocked = /\b(male|man|david|mark|daniel|arthur|fred|alex|jorge|diego|robot|whisper|ravi|english|en[-_]us|en[-_]gb|zira|samantha|aria)\b/i;
+      const idVoices = voices.filter((v) => isIndonesianVoice(v));
+      const idFemale = idVoices.find((v) => /\b(female|woman|girl|damayanti|ayu|indonesia)\b/i.test(v.name));
+      if (idFemale) return idFemale;
+      if (idVoices.length > 0) return idVoices[0];
+
+      const nonBlocked = voices.find((v) => !blocked.test(`${v.name} ${v.lang}`));
+      return nonBlocked || voices[0] || null;
+    }
+
+    if ("speechSynthesis" in window) {
+      window.speechSynthesis.onvoiceschanged = () => {
+        lockedVoice = resolveIndonesianVoice();
+      };
+    }
+
+    function drainSpeechQueue() {
+      if (!voiceOn || isSpeakingNow || !("speechSynthesis" in window)) return;
+      if (!speechQueue.length) return;
+
+      const nextItem = speechQueue.shift();
+      const now = Date.now();
+      if (now - lastSpeakStartedAt < 450) {
+        speechQueue.unshift(nextItem);
+        setTimeout(drainSpeechQueue, 120);
+        return;
+      }
+
+      lockedVoice = resolveIndonesianVoice();
+      isSpeakingNow = true;
+      lastSpeakStartedAt = now;
+
+      try {
+        window.speechSynthesis.cancel();
+        const utter = new SpeechSynthesisUtterance(nextItem.text);
+        if (lockedVoice && isIndonesianVoice(lockedVoice)) {
+          utter.voice = lockedVoice;
+        }
+        utter.lang = "id-ID";
+        utter.pitch = 1.18;
+        utter.rate = 1.03;
+        utter.volume = 1.0;
+
+        utter.onend = () => {
+          isSpeakingNow = false;
+          setTimeout(drainSpeechQueue, 140);
+        };
+        utter.onerror = () => {
+          isSpeakingNow = false;
+          setTimeout(drainSpeechQueue, 140);
+        };
+
+        window.speechSynthesis.speak(utter);
+      } catch (_) {
+        isSpeakingNow = false;
+      }
+    }
+
+    function speakFriendly(text, urgent = false) {
+      if (!voiceOn || !text) return;
+      if (urgent) {
+        speechQueue = [{ text }];
+        isSpeakingNow = false;
+        try { if ("speechSynthesis" in window) window.speechSynthesis.cancel(); } catch (_) {}
+        drainSpeechQueue();
+        return;
+      }
+      speechQueue = [{ text }];
+      drainSpeechQueue();
     }
 
     function playTingTingTing() {
       if (!voiceOn) return;
-      try {
-        const ctx = getAudioCtx();
-        if (!ctx) return;
-        [1046.5, 1318.5, 1567.98].forEach((freq, i) => {
-          const osc = ctx.createOscillator();
-          const gain = ctx.createGain();
-          osc.type = "sine";
-          const start = ctx.currentTime + i * 0.1;
-          osc.frequency.setValueAtTime(freq, start);
-          gain.gain.setValueAtTime(0.14, start);
-          gain.gain.exponentialRampToValueAtTime(0.0008, start + 0.24);
-          osc.connect(gain);
-          gain.connect(ctx.destination);
-          osc.start(start);
-          osc.stop(start + 0.25);
-        });
-      } catch (_) {}
+      [1046.5, 1318.5, 1567.98].forEach((freq, i) => playTone(freq, 0.22, "sine", 0.12, i * 0.09));
     }
 
     function playStartFanfare() {
       if (!voiceOn) return;
-      try {
-        const ctx = getAudioCtx();
-        if (!ctx) return;
-        [523.25, 659.25, 783.99, 1046.5, 1318.5].forEach((freq, idx) => {
-          const osc = ctx.createOscillator();
-          const gain = ctx.createGain();
-          osc.type = idx === 4 ? "triangle" : "sine";
-          const start = ctx.currentTime + idx * 0.085;
-          const dur = idx === 4 ? 0.42 : 0.16;
-          osc.frequency.setValueAtTime(freq, start);
-          gain.gain.setValueAtTime(0.16, start);
-          gain.gain.exponentialRampToValueAtTime(0.001, start + dur);
-          osc.connect(gain);
-          gain.connect(ctx.destination);
-          osc.start(start);
-          osc.stop(start + dur + 0.02);
-        });
-      } catch (_) {}
+      [523.25, 659.25, 783.99, 1046.5, 1318.5].forEach((freq, idx) => {
+        playTone(freq, idx === 4 ? 0.4 : 0.15, idx === 4 ? "triangle" : "sine", 0.14, idx * 0.08);
+      });
     }
 
     function playApplauseCheer() {
@@ -1076,7 +1404,7 @@
           const t = i / sampleRate;
           const burstEnv = Math.pow(Math.abs(Math.sin(t * 26 * Math.PI)), 2.2);
           const masterEnv = Math.sin(Math.min(1, t / 0.15) * (Math.PI / 2)) * (1 - t / duration);
-          data[i] = (Math.random() * 2 - 1) * burstEnv * masterEnv * 0.55;
+          data[i] = (Math.random() * 2 - 1) * burstEnv * masterEnv * 0.52;
         }
         const noise = ctx.createBufferSource();
         noise.buffer = buffer;
@@ -1085,7 +1413,7 @@
         bandpass.frequency.setValueAtTime(1950, ctx.currentTime);
         bandpass.Q.setValueAtTime(0.9, ctx.currentTime);
         const clapGain = ctx.createGain();
-        clapGain.gain.setValueAtTime(0.42, ctx.currentTime);
+        clapGain.gain.setValueAtTime(0.4, ctx.currentTime);
         noise.connect(bandpass);
         bandpass.connect(clapGain);
         clapGain.connect(ctx.destination);
@@ -1095,49 +1423,7 @@
 
     function playAlertChime() {
       if (!voiceOn) return;
-      try {
-        const ctx = getAudioCtx();
-        if (!ctx) return;
-        [880, 1174.66].forEach((freq, i) => {
-          const osc = ctx.createOscillator();
-          const gain = ctx.createGain();
-          osc.type = "triangle";
-          const t = ctx.currentTime + i * 0.14;
-          osc.frequency.setValueAtTime(freq, t);
-          gain.gain.setValueAtTime(0.15, t);
-          gain.gain.exponentialRampToValueAtTime(0.001, t + 0.22);
-          osc.connect(gain);
-          gain.connect(ctx.destination);
-          osc.start(t);
-          osc.stop(t + 0.23);
-        });
-      } catch (_) {}
-    }
-
-    function speakFriendly(text) {
-      if (!voiceOn || !text) return;
-      clearTimeout(speechDebounceTimer);
-      speechDebounceTimer = setTimeout(() => {
-        try {
-          if (!("speechSynthesis" in window)) return;
-          const now = Date.now();
-          if (now - lastSpeakAt < 250) return;
-          lastSpeakAt = now;
-          if (!lockedVoice) lockedVoice = resolveFriendlyVoice();
-          window.speechSynthesis.cancel();
-          const utter = new SpeechSynthesisUtterance(text);
-          if (lockedVoice) {
-            utter.voice = lockedVoice;
-            utter.lang = lockedVoice.lang || "id-ID";
-          } else {
-            utter.lang = "id-ID";
-          }
-          utter.pitch = 1.28;
-          utter.rate = 1.05;
-          utter.volume = 1.0;
-          window.speechSynthesis.speak(utter);
-        } catch (_) {}
-      }, 140);
+      [880, 1174.66].forEach((freq, i) => playTone(freq, 0.2, "triangle", 0.13, i * 0.13));
     }
 
     function triggerStartFullEffect() {
@@ -1246,6 +1532,19 @@
       };
     }
 
+    function syncModalBinObButton() {
+      const btn = document.getElementById("btnModalBinObToggle");
+      if (!btn) return;
+      const isOb = modalBinObValue === "OB";
+      btn.textContent = isOb ? "OB" : "BIN";
+      btn.className = `modal-binob-toggle ${isOb ? "binob-ob" : "binob-bin"}`;
+    }
+
+    document.getElementById("btnModalBinObToggle").onclick = () => {
+      modalBinObValue = modalBinObValue === "BIN" ? "OB" : "BIN";
+      syncModalBinObButton();
+    };
+
     function renderLiveRobloxPreview(profile, loading = false) {
       const imgWrap = document.getElementById("rbxPreviewImgWrap");
       const dispEl = document.getElementById("rbxPreviewDisplay");
@@ -1270,7 +1569,7 @@
       const safeSvg = fallbackAvatarSvg(labelFallback).replace(/'/g, "&#39;");
       imgWrap.innerHTML = `<img src="${profile.fullBodyUrl}" alt="${labelFallback}" onerror="this.onerror=null;this.src='${safeSvg}';" />`;
       dispEl.textContent = profile.displayName;
-      handleEl.textContent = `@${profile.username}`;
+      handleEl.textContent = `@${profile.username || labelFallback}`;
       statusEl.textContent = profile.found
         ? "Avatar full body & display name ditemukan"
         : "Menggunakan nama & avatar bawaan (cek ejaan jika perlu)";
@@ -1334,18 +1633,33 @@
     function renderClock() {
       const el = document.getElementById("clockDisplay");
       const badge = document.getElementById("stateBadge");
-      const rem = computeEffectiveRemaining();
-      el.textContent = fmtTime(rem);
+      const etBox = document.getElementById("extraTimeBox");
+      const etDisp = document.getElementById("extraTimeDisplay");
 
-      const isUrgent = timerState.status === "RUNNING" && rem > 0 && rem <= 10 * 60;
+      const rem = computeEffectiveRemaining();
+      const isExtraPhase = timerState.phase === "EXTRA_TIME";
+      const etSec = isExtraPhase
+        ? rem
+        : Math.max(0, Number(timerState.extraDurationSec) || 0);
+
+      el.textContent = fmtTime(rem);
+      etDisp.textContent = fmtTime(etSec);
+      etBox.classList.toggle("active-et", isExtraPhase && timerState.status === "RUNNING");
+
+      const isUrgent = timerState.status === "RUNNING" && rem > 0 && (isExtraPhase ? rem <= 60 : rem <= 10 * 60);
       el.classList.toggle("urgent", isUrgent);
       el.classList.toggle("ended", timerState.status === "FINISHED");
 
       if (timerState.status === "RUNNING") {
-        badge.textContent = "BERJALAN";
-        badge.className = "state-badge st-run";
+        if (isExtraPhase) {
+          badge.textContent = "EXTRA TIME";
+          badge.className = "state-badge st-et";
+        } else {
+          badge.textContent = "BERJALAN";
+          badge.className = "state-badge st-run";
+        }
       } else if (timerState.status === "PAUSED") {
-        badge.textContent = "DIJEDA";
+        badge.textContent = isExtraPhase ? "JEDA EXTRA" : "DIJEDA";
         badge.className = "state-badge st-pause";
       } else if (timerState.status === "FINISHED") {
         badge.textContent = "WAKTU HABIS";
@@ -1357,7 +1671,7 @@
     }
 
     function checkCountdownAlerts(rem) {
-      if (timerState.status !== "RUNNING") return;
+      if (timerState.status !== "RUNNING" || timerState.phase === "EXTRA_TIME") return;
       const marks = [
         { sec: 10 * 60, msg: "Perhatian! Waktu tersisa 10 menit lagi ya!" },
         { sec: 5 * 60, msg: "Semangat! Sisa waktu tinggal 5 menit!" },
@@ -1367,7 +1681,7 @@
         if (rem === m.sec && !announcedMarks.has(m.sec)) {
           announcedMarks.add(m.sec);
           playAlertChime();
-          speakFriendly(m.msg);
+          speakFriendly(m.msg, true);
         }
       }
     }
@@ -1375,6 +1689,7 @@
     function openGrandFinale(ranked) {
       if (finaleShownForSession) return;
       finaleShownForSession = true;
+      clearAllCatchCards();
 
       const finale = document.getElementById("grandFinale");
       const grid = document.getElementById("finaleGrid");
@@ -1399,7 +1714,7 @@
       void finale.offsetWidth;
       finale.classList.add("show");
       playApplauseCheer();
-      speakFriendly("Yeeaaay! Waktu Galatama selesai! Selamat buat para juara!");
+      speakFriendly("Yeeaaay! Waktu Galatama selesai! Selamat buat para juara!", true);
     }
 
     document.getElementById("btnBackBoard").onclick = () => {
@@ -1407,13 +1722,53 @@
     };
 
     function getSeatServerMeta(seatObj) {
-      if (!seatObj) return { inServer: false, location: "" };
+      if (!seatObj) return { inServer: false, location: "", binOb: "BIN", robloxUsername: "" };
       const inServer = Boolean(seatObj.inServer);
       const location = seatObj.location ? String(seatObj.location).trim() : "";
-      return { inServer, location };
+      const binOb = seatObj.binOb === "OB" ? "OB" : "BIN";
+      const robloxUsername = seatObj.robloxUsername ? String(seatObj.robloxUsername).trim() : "";
+      return { inServer, location, binOb, robloxUsername };
+    }
+
+    function captureRowRects() {
+      const map = new Map();
+      document.querySelectorAll(".seat-row[data-player-key]").forEach((el) => {
+        const k = el.getAttribute("data-player-key");
+        if (k) map.set(k, el.getBoundingClientRect());
+      });
+      return map;
+    }
+
+    function apply3dFlipAnimation(oldRects, nextRankMap) {
+      document.querySelectorAll(".seat-row[data-player-key]").forEach((el) => {
+        const key = el.getAttribute("data-player-key");
+        const oldRect = oldRects.get(key);
+        if (!oldRect) return;
+        const newRect = el.getBoundingClientRect();
+        const deltaY = oldRect.top - newRect.top;
+        if (Math.abs(deltaY) < 2) return;
+
+        const isUp = deltaY < 0;
+        el.style.transition = "none";
+        el.style.transform = `translate3d(0, ${deltaY}px, 0) scale(${isUp ? 1.03 : 0.98})`;
+        el.classList.add(isUp ? "rank-moving-up" : "rank-moving-down");
+
+        void el.offsetHeight;
+
+        el.style.transition = "transform 0.58s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.58s ease, box-shadow 0.58s ease";
+        el.style.transform = "translate3d(0, 0, 0) scale(1)";
+
+        setTimeout(() => {
+          el.classList.remove("rank-moving-up", "rank-moving-down");
+          el.style.transition = "";
+          el.style.transform = "";
+        }, 620);
+      });
+      void nextRankMap;
     }
 
     function render() {
+      const oldRects = captureRowRects();
       renderClock();
       renderActiveEventsDock();
 
@@ -1471,18 +1826,9 @@
         const p = ranked[i] || null;
         const row = document.createElement("div");
         row.className = `seat-row${p ? " filled" : ""}`;
+        if (p) row.setAttribute("data-player-key", p.key);
 
-        if (p) {
-          nextRankMap.set(p.key, seatNo);
-          const prevRank = prevRankByKey.get(p.key);
-          if (prevRank !== undefined && seatNo < prevRank) {
-            row.classList.add("rank-up-green");
-            setTimeout(() => row.classList.remove("rank-up-green"), 1500);
-          } else if (prevRank !== undefined && seatNo > prevRank) {
-            row.classList.add("rank-down-red");
-            setTimeout(() => row.classList.remove("rank-down-red"), 1500);
-          }
-        }
+        if (p) nextRankMap.set(p.key, seatNo);
 
         const noEl = document.createElement("div");
         noEl.className = "seat-no";
@@ -1501,18 +1847,20 @@
           avaEl.src = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='36' height='36'%3E%3Crect width='36' height='36' fill='%23e2e8f0'/%3E%3C/svg%3E";
         }
 
-        const srv = p ? getSeatServerMeta(p) : { inServer: false, location: "" };
+        const srv = p ? getSeatServerMeta(p) : { inServer: false, location: "", binOb: "BIN", robloxUsername: "" };
 
         const metaEl = document.createElement("div");
         metaEl.className = "seat-meta";
         if (p) {
+          const usnLabel = srv.robloxUsername ? `@${srv.robloxUsername}` : `@${p.displayName}`;
           const locHtml = srv.location
             ? `<span class="loc-emblem">🗺️ ${srv.location}</span>`
             : "";
           metaEl.innerHTML = `
             <div class="seat-name">${p.displayName}</div>
             <div class="seat-sub">
-              <span class="seat-tt-text">TikTok: ${p.tiktokName || "-"} • ${p.catchesCount || 0} ikan</span>
+              <span class="seat-usn-tag">${usnLabel}</span>
+              <span class="seat-tt-text">TT: ${p.tiktokName || "-"} • ${p.catchesCount || 0} ikan</span>
               ${locHtml}
             </div>
           `;
@@ -1520,12 +1868,27 @@
           metaEl.innerHTML = `<div class="seat-name seat-empty">Kosong</div>`;
         }
 
+        const binObBtn = document.createElement("button");
+        binObBtn.type = "button";
+        binObBtn.className = `binob-btn ${p && srv.binOb === "OB" ? "binob-ob" : "binob-bin"}`;
+        binObBtn.textContent = p ? srv.binOb : "BIN";
+        binObBtn.disabled = !p;
+        binObBtn.title = p ? "Klik untuk ganti BIN / OB" : "";
+        if (p) {
+          binObBtn.onclick = () => {
+            const nextBinOb = seatSlots[p.slotIdx].binOb === "OB" ? "BIN" : "OB";
+            seatSlots[p.slotIdx].binOb = nextBinOb;
+            safeSetDb(`galtam/session/seats/${p.slotIdx}/binOb`, nextBinOb);
+            render();
+          };
+        }
+
         const srvBadge = document.createElement("button");
         srvBadge.type = "button";
         srvBadge.className = `srv-badge ${p && srv.inServer ? "srv-online" : "srv-offline"}`;
         srvBadge.textContent = p && srv.inServer ? "Di Server" : "Off Server";
         srvBadge.disabled = !p;
-        srvBadge.title = p ? "Klik untuk toggle status In Server (ON/OFF)" : "";
+        srvBadge.title = p ? "Klik untuk toggle Di Server / Off Server (pantau pindah pulau)" : "";
         if (p) {
           srvBadge.onclick = () => {
             const nextOnline = !Boolean(seatSlots[p.slotIdx].inServer);
@@ -1579,14 +1942,88 @@
         ptsEl.className = `seat-pts${ptsVal > 0 ? "" : " zero-pts"}`;
         ptsEl.textContent = `${ptsVal} pts`;
 
-        row.append(noEl, avaEl, metaEl, srvBadge, editBtn, payBtn, friendLbl, ptsEl);
+        row.append(noEl, avaEl, metaEl, binObBtn, srvBadge, editBtn, payBtn, friendLbl, ptsEl);
         if (i < LEFT_COUNT) colLeft.appendChild(row);
         else colRight.appendChild(row);
       }
 
+      apply3dFlipAnimation(oldRects, nextRankMap);
       prevRankByKey = nextRankMap;
       return ranked;
     }
+
+    function renderLelePopup() {
+      const card = document.getElementById("lelePopupCard");
+      const btnQuick = document.getElementById("btnQuickLele");
+      card.classList.toggle("open", Boolean(leleState.open));
+      btnQuick.classList.toggle("active", Boolean(leleState.open));
+
+      let rem = Number(leleState.remainingSec) || 0;
+      if (leleState.running) {
+        const endMs = Number(leleState.endTimeMs) || (Date.now() + rem * 1000);
+        rem = Math.max(0, Math.ceil((endMs - Date.now()) / 1000));
+        leleState.remainingSec = rem;
+        if (rem <= 0) {
+          leleState.running = false;
+          leleState.endTimeMs = 0;
+        }
+      }
+
+      const clockEl = document.getElementById("leleClockDisplay");
+      clockEl.textContent = fmtTime(rem);
+      clockEl.classList.toggle("danger", rem > 0 && rem <= 10);
+
+      document.getElementById("leleDispBin").textContent = leleState.bin || "-";
+      document.getElementById("leleDispOb").textContent = leleState.ob || "-";
+      document.getElementById("leleDispNb").textContent = leleState.nb || "-";
+      document.getElementById("leleDispNote").textContent = `Keterangan: ${leleState.note || "-"}`;
+    }
+
+    document.getElementById("btnQuickLele").onclick = () => {
+      leleState.open = !leleState.open;
+      renderLelePopup();
+    };
+    document.getElementById("btnLeleClose").onclick = () => {
+      leleState.open = false;
+      renderLelePopup();
+    };
+    document.getElementById("btnLeleApplyStart").onclick = () => {
+      const dur = Math.max(1, Number(document.getElementById("leleDurInput").value) || 30);
+      leleState.durationSec = dur;
+      leleState.remainingSec = dur;
+      leleState.endTimeMs = Date.now() + dur * 1000;
+      leleState.running = true;
+      leleState.open = true;
+      leleState.bin = document.getElementById("leleBinInput").value.trim();
+      leleState.ob = document.getElementById("leleObInput").value.trim();
+      leleState.nb = document.getElementById("leleNbInput").value.trim();
+      leleState.note = document.getElementById("leleNoteInput").value.trim() || "-";
+      renderLelePopup();
+    };
+    document.getElementById("btnLeleReset").onclick = () => {
+      const dur = Math.max(1, Number(document.getElementById("leleDurInput").value) || Number(leleState.durationSec) || 30);
+      leleState.running = false;
+      leleState.durationSec = dur;
+      leleState.remainingSec = dur;
+      leleState.endTimeMs = 0;
+      renderLelePopup();
+    };
+
+    document.getElementById("btnQuickHtm").onclick = () => {
+      document.getElementById("quickHtmInput").value = sessionMeta.htm || "R10";
+      document.getElementById("htmModal").classList.add("show");
+    };
+    document.getElementById("btnCloseHtmModal").onclick = () => {
+      document.getElementById("htmModal").classList.remove("show");
+    };
+    document.getElementById("btnSaveHtmModal").onclick = () => {
+      const val = document.getElementById("quickHtmInput").value.trim() || "R10";
+      sessionMeta.htm = val;
+      document.getElementById("cfgHtm").value = val;
+      safeSetDb("galtam/session/meta/htm", val);
+      document.getElementById("htmModal").classList.remove("show");
+      render();
+    };
 
     function buildPlayerDropdown() {
       const dd = document.getElementById("playerDropdown");
@@ -1621,7 +2058,7 @@
         if (p) {
           const srv = getSeatServerMeta(p);
           const locLabel = srv.location ? ` • ${srv.location}` : "";
-          btn.innerHTML = `<span>#${i + 1} • ${p.displayName}${locLabel}</span><span class="opt-pts">${srv.inServer ? "ON" : "OFF"}</span>`;
+          btn.innerHTML = `<span>#${i + 1} • ${p.displayName}${locLabel}</span><span class="opt-pts">${srv.binOb} | ${srv.inServer ? "ON" : "OFF"}</span>`;
           btn.onclick = () => {
             document.getElementById("locPlayerInput").value = p.displayName;
             if (p.location) {
@@ -1738,14 +2175,17 @@
     function openSeatModal(idx, existing) {
       editingIdx = idx;
       lookupSeq += 1;
+      modalBinObValue = existing && existing.binOb === "OB" ? "OB" : "BIN";
+      syncModalBinObButton();
+
       document.getElementById("seatModalTitle").textContent = existing ? `Edit Kursi #${idx + 1}` : `Isi Kursi #${idx + 1}`;
       document.getElementById("inTiktok").value = (existing && existing.tiktokName) || "";
-      document.getElementById("inUsn").value = (existing && existing.displayName) || "";
+      document.getElementById("inUsn").value = (existing && (existing.robloxUsername || existing.displayName)) || "";
       document.getElementById("btnRemoveSeat").style.display = existing ? "inline-block" : "none";
 
       if (existing && (existing.fullBodyUrl || existing.avatarUrl)) {
         livePickedRobloxProfile = {
-          username: existing.displayName,
+          username: existing.robloxUsername || existing.displayName,
           displayName: existing.displayName,
           avatarUrl: existing.avatarUrl,
           fullBodyUrl: existing.fullBodyUrl || existing.avatarUrl,
@@ -1755,7 +2195,7 @@
       } else {
         livePickedRobloxProfile = null;
         renderLiveRobloxPreview(null, false);
-        const initUsn = (existing && existing.displayName) || "";
+        const initUsn = (existing && (existing.robloxUsername || existing.displayName)) || "";
         if (initUsn.length >= 2) {
           const mySeq = ++lookupSeq;
           renderLiveRobloxPreview(null, true);
@@ -1793,21 +2233,24 @@
       clearTimeout(rbxLookupTimer);
       const prev = seatSlots[editingIdx];
       let prof = livePickedRobloxProfile;
-      if (usn && (!prof || !prof.found || prof.username.toLowerCase() !== usn.toLowerCase())) {
+      if (usn && (!prof || !prof.found || String(prof.username || "").toLowerCase() !== usn.toLowerCase())) {
         prof = await lookupRobloxProfile(usn);
       }
 
       const finalName = (prof && prof.displayName) || usn || tt;
+      const finalUsername = (prof && prof.username) || usn || finalName;
       const seatNumber = editingIdx + 1;
       const payload = {
         displayName: finalName,
+        robloxUsername: finalUsername,
         tiktokName: tt,
         avatarUrl: (prof && prof.avatarUrl) || (prev && prev.avatarUrl) || fallbackAvatarSvg(finalName),
         fullBodyUrl: (prof && prof.fullBodyUrl) || (prev && prev.fullBodyUrl) || fallbackAvatarSvg(finalName),
         points: prev ? (Number(prev.points) || 0) : 0,
         catchesCount: prev ? (Number(prev.catchesCount) || 0) : 0,
         location: prev && prev.location ? prev.location : "",
-        inServer: prev ? Boolean(prev.inServer) : false,
+        inServer: prev ? Boolean(prev.inServer) : true,
+        binOb: modalBinObValue || "BIN",
         paid: prev ? (prev.paid || "WAIT") : "WAIT",
         friended: prev ? Boolean(prev.friended) : false
       };
@@ -1822,7 +2265,7 @@
     function openProfile(p) {
       const srv = getSeatServerMeta(p);
       document.getElementById("pmName").textContent = p.displayName;
-      document.getElementById("pmTiktok").textContent = `TikTok: ${p.tiktokName || "-"}`;
+      document.getElementById("pmTiktok").textContent = `TikTok: ${p.tiktokName || "-"} • ${srv.binOb}`;
       document.getElementById("pmServerLoc").textContent = srv.inServer
         ? `Di Server • Lokasi: ${srv.location || "-"}`
         : `Off Server${srv.location ? ` • Terakhir: ${srv.location}` : ""}`;
@@ -1836,13 +2279,27 @@
     }
     document.getElementById("pmClose").onclick = () => document.getElementById("profileModal").classList.remove("show");
 
+    function getConfiguredExtraSec() {
+      const raw = Number(document.getElementById("extraTimeSetInput").value);
+      if (!Number.isNaN(raw) && raw >= 0) return Math.round(raw * 60);
+      return Math.max(0, Number(timerState.extraDurationSec) || 0);
+    }
+
     document.getElementById("btnSetClock").onclick = () => {
       const val = Number(document.getElementById("timeSetInput").value);
+      const extraSec = getConfiguredExtraSec();
       if (!Number.isNaN(val) && val > 0) {
         const sec = Math.round(val * 60);
         announcedMarks.clear();
         finaleShownForSession = false;
-        timerState = { status: "IDLE", durationSec: sec, remainingSec: sec, endTimeMs: 0 };
+        timerState = {
+          status: "IDLE",
+          phase: "MAIN",
+          durationSec: sec,
+          extraDurationSec: extraSec,
+          remainingSec: sec,
+          endTimeMs: 0
+        };
         safeSetDb("galtam/session/timer", timerState);
         renderClock();
       }
@@ -1850,11 +2307,14 @@
 
     document.getElementById("btnStart").onclick = () => {
       const currentRem = computeEffectiveRemaining();
+      const extraSec = getConfiguredExtraSec();
       const rem = currentRem > 0 ? currentRem : (Number(timerState.durationSec) || 70 * 60);
       finaleShownForSession = false;
       timerState = {
         status: "RUNNING",
+        phase: timerState.phase === "EXTRA_TIME" ? "EXTRA_TIME" : "MAIN",
         durationSec: Number(timerState.durationSec) || rem,
+        extraDurationSec: extraSec,
         remainingSec: rem,
         endTimeMs: Date.now() + rem * 1000
       };
@@ -1862,12 +2322,13 @@
       renderClock();
       triggerStartFullEffect();
       playStartFanfare();
-      speakFriendly("Waktu dimulai! Selamat memancing semuanya!");
+      speakFriendly("Waktu dimulai! Selamat memancing semuanya!", true);
     };
 
     document.getElementById("btnPause").onclick = () => {
       if (timerState.status === "RUNNING") {
         const rem = computeEffectiveRemaining();
+        clearAllCatchCards();
         timerState = { ...timerState, status: "PAUSED", remainingSec: rem, endTimeMs: 0 };
         safeSetDb("galtam/session/timer", timerState);
         renderClock();
@@ -1885,16 +2346,20 @@
 
     document.getElementById("btnReset").onclick = () => {
       const dur = Number(timerState.durationSec) || 70 * 60;
+      const extraSec = getConfiguredExtraSec();
       announcedMarks.clear();
       lastTop1Key = "";
       finaleShownForSession = false;
-      clearTimeout(popupHideTimer);
-      clearTimeout(popupNextTimer);
-      catchQueue = [];
-      isShowingCatch = false;
-      document.getElementById("catchPopup").classList.remove("show");
+      clearAllCatchCards();
       document.getElementById("grandFinale").classList.remove("show");
-      timerState = { status: "IDLE", durationSec: dur, remainingSec: dur, endTimeMs: 0 };
+      timerState = {
+        status: "IDLE",
+        phase: "MAIN",
+        durationSec: dur,
+        extraDurationSec: extraSec,
+        remainingSec: dur,
+        endTimeMs: 0
+      };
       safeSetDb("galtam/session/timer", timerState);
       renderClock();
     };
@@ -1912,55 +2377,106 @@
     document.getElementById("btnVoice").onclick = (e) => {
       voiceOn = !voiceOn;
       e.target.textContent = `Suara: ${voiceOn ? "ON" : "OFF"}`;
+      if (!voiceOn) {
+        speechQueue = [];
+        try { if ("speechSynthesis" in window) window.speechSynthesis.cancel(); } catch (_) {}
+      }
     };
 
     document.getElementById("btnToggleConfig").onclick = () => {
       document.getElementById("miniConfig").classList.toggle("open");
     };
 
-    function processCatchQueue() {
-      if (isShowingCatch || catchQueue.length === 0) return;
-      isShowingCatch = true;
-      const item = catchQueue.shift();
+    function clearAllCatchCards() {
+      stackedCards.forEach((c) => {
+        clearTimeout(c.timer);
+        if (c.el && c.el.parentNode) c.el.parentNode.removeChild(c.el);
+      });
+      stackedCards = [];
+    }
 
-      clearTimeout(popupHideTimer);
-      clearTimeout(popupNextTimer);
+    function layoutStackedCards() {
+      const total = stackedCards.length;
+      stackedCards.forEach((entry, idx) => {
+        const depthFromTop = total - 1 - idx;
+        const yOffset = -depthFromTop * 14;
+        const scale = Math.max(0.88, 1 - depthFromTop * 0.04);
+        const opacity = Math.max(0.45, 1 - depthFromTop * 0.22);
+        entry.el.style.zIndex = String(1000 + idx);
+        entry.el.style.transform = `translate3d(0, ${yOffset}px, 0) scale(${scale})`;
+        entry.el.style.opacity = String(opacity);
+      });
+    }
 
-      const pop = document.getElementById("catchPopup");
-      const imgBox = document.getElementById("popImgBox");
+    function addStackedCatchCard(item) {
+      if (timerState.status !== "RUNNING") return;
+
+      const container = document.getElementById("catchStackContainer");
+      const id = ++stackSeq;
+      const card = document.createElement("div");
+      card.className = "catch-stack-card";
+
+      const imgBox = document.createElement("div");
+      imgBox.className = "pop-img";
       if (item.imageUrl) {
         const img = document.createElement("img");
         img.alt = "Fish";
-        img.onerror = () => {
-          imgBox.textContent = "🐟";
-        };
+        img.onerror = () => { imgBox.textContent = "🐟"; };
         img.src = item.imageUrl;
-        imgBox.innerHTML = "";
         imgBox.appendChild(img);
       } else {
         imgBox.textContent = "🐟";
       }
 
-      document.getElementById("popPlayer").textContent = item.player || "-";
-      document.getElementById("popFish").textContent = `${item.fish || "-"} • ${item.rarity || ""}`;
-      document.getElementById("popPts").textContent = `+${item.points || 0} pts`;
       const locSuffix = item.location ? ` | 📍 ${item.location}` : "";
-      document.getElementById("popMeta").textContent = `Weight: ${item.weight || "-"} | Chance: ${item.chance || "-"}${locSuffix}`;
+      const infoDiv = document.createElement("div");
+      infoDiv.style.flex = "1";
+      infoDiv.style.minWidth = "0";
+      infoDiv.innerHTML = `
+        <div style="font-weight:900;font-size:13.5px;">${item.player || "-"}</div>
+        <div style="font-size:11.5px;color:#e2e8f0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${item.fish || "-"} • ${item.rarity || ""}</div>
+        <div style="font-weight:900;font-size:14.5px;color:#4ade80;">+${item.points || 0} pts</div>
+        <div style="font-size:10.5px;color:#cbd5e1;">Weight: ${item.weight || "-"} | Chance: ${item.chance || "-"}${locSuffix}</div>
+      `;
 
-      pop.classList.add("show");
+      card.append(imgBox, infoDiv);
+      container.appendChild(card);
+
+      const dismiss = () => {
+        const idx = stackedCards.findIndex((c) => c.id === id);
+        if (idx !== -1) {
+          clearTimeout(stackedCards[idx].timer);
+          stackedCards.splice(idx, 1);
+          layoutStackedCards();
+        }
+        card.style.opacity = "0";
+        card.style.transform = "translate3d(0, -24px, 0) scale(0.92)";
+        setTimeout(() => {
+          if (card.parentNode) card.parentNode.removeChild(card);
+        }, 240);
+      };
+
+      const entry = {
+        id,
+        el: card,
+        timer: setTimeout(dismiss, 2700)
+      };
+
+      stackedCards.push(entry);
+      if (stackedCards.length > 4) {
+        const oldest = stackedCards.shift();
+        clearTimeout(oldest.timer);
+        if (oldest.el && oldest.el.parentNode) oldest.el.parentNode.removeChild(oldest.el);
+      }
+
+      layoutStackedCards();
       playTingTingTing();
-
-      popupHideTimer = setTimeout(() => {
-        pop.classList.remove("show");
-        popupNextTimer = setTimeout(() => {
-          isShowingCatch = false;
-          processCatchQueue();
-        }, 250);
-      }, 2800);
     }
 
     function enqueueCatchItem(key, val) {
       if (!val || typeof val !== "object") return;
+      if (timerState.status !== "RUNNING") return;
+
       if (key && processedCatchKeys.has(key)) return;
       if (key) {
         processedCatchKeys.add(key);
@@ -1979,9 +2495,7 @@
       if (recentCatchFingerprints.has(fp)) return;
       recentCatchFingerprints.set(fp, now);
 
-      if (catchQueue.length >= 12) catchQueue.shift();
-      catchQueue.push(val);
-      processCatchQueue();
+      addStackedCatchCard(val);
     }
 
     if (firebaseReady && db) {
@@ -2005,8 +2519,15 @@
         }
         if (val.timer) {
           timerState = { ...timerState, ...val.timer };
+          if (!timerState.phase) timerState.phase = "MAIN";
+          if (typeof val.timer.extraDurationSec === "number") {
+            document.getElementById("extraTimeSetInput").value = Math.round(val.timer.extraDurationSec / 60);
+          }
           if (timerState.status === "RUNNING") {
             timerState.remainingSec = computeEffectiveRemaining();
+          }
+          if (timerState.status !== "RUNNING") {
+            clearAllCatchCards();
           }
         }
         totalCatches = Number(val.totalCatches) || 0;
@@ -2043,15 +2564,36 @@
         timerState.remainingSec = rem;
         renderClock();
         checkCountdownAlerts(rem);
+
         if (rem <= 0) {
-          timerState = { ...timerState, status: "FINISHED", remainingSec: 0, endTimeMs: 0 };
-          safeSetDb("galtam/session/timer", timerState);
-          openGrandFinale(render());
+          const extraSec = Math.max(0, Number(timerState.extraDurationSec) || 0);
+          if (timerState.phase !== "EXTRA_TIME" && extraSec > 0) {
+            timerState = {
+              ...timerState,
+              status: "RUNNING",
+              phase: "EXTRA_TIME",
+              remainingSec: extraSec,
+              endTimeMs: Date.now() + extraSec * 1000
+            };
+            safeSetDb("galtam/session/timer", timerState);
+            playAlertChime();
+            speakFriendly("Waktu utama habis! Masuk ke Extra Time khusus peserta BIN!", true);
+            renderClock();
+          } else {
+            timerState = { ...timerState, status: "FINISHED", remainingSec: 0, endTimeMs: 0 };
+            safeSetDb("galtam/session/timer", timerState);
+            openGrandFinale(render());
+          }
         }
+      }
+
+      if (leleState.running) {
+        renderLelePopup();
       }
     }, 500);
 
     render();
+    renderLelePopup();
   </script>
 </body>
 </html>
