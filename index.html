@@ -662,47 +662,43 @@
     }
     .seat-pts.zero-pts { color: #64748b; background: #f1f5f9; border-color: #cbd5e1; box-shadow: none; }
 
-    /* POPUP NOTIF BERTUMPUK MAKS 7 KARTU - SEMUA TERLIHAT & TERBACA */
-    .catch-stack-container {
+    /* GELEMBUNG POPUP RANDOM TRANSPARAN WARNA-WARNI (MAKS 20, TIDAK MENUTUPI POIN) */
+    .catch-bubble-stage {
       position: fixed;
-      left: 50%;
-      top: 52%;
-      transform: translate(-50%, -50%);
-      width: min(780px, calc(100vw - 28px));
-      z-index: 999;
+      inset: 0;
+      z-index: 980;
       pointer-events: none;
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 8px;
-      align-items: start;
-    }
-    @media (max-width: 640px) {
-      .catch-stack-container { grid-template-columns: 1fr; }
+      overflow: hidden;
     }
 
-    .catch-stack-card {
-      background: rgba(21, 24, 36, 0.95);
-      backdrop-filter: blur(8px);
-      -webkit-backdrop-filter: blur(8px);
-      color: #fff;
-      border: 1.5px solid rgba(192, 132, 252, 0.85);
-      border-radius: 14px;
+    .catch-bubble-card {
+      position: fixed;
+      width: 256px;
+      max-width: calc(100vw - 24px);
+      backdrop-filter: blur(7px);
+      -webkit-backdrop-filter: blur(7px);
+      color: #ffffff;
+      border-width: 1.5px;
+      border-style: solid;
+      border-radius: 20px;
       padding: 8px 11px;
       display: flex;
-      gap: 9px;
+      gap: 8px;
       align-items: center;
-      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.42);
-      transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.22s ease;
+      box-shadow: 0 10px 24px rgba(15, 23, 42, 0.24);
+      animation: bubblePopIn 0.28s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+      transition: opacity 0.24s ease, transform 0.24s ease;
     }
-    .catch-stack-card.latest-card {
-      border-color: #fde047;
-      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.52), 0 0 16px rgba(250, 204, 21, 0.35);
+    @keyframes bubblePopIn {
+      0% { opacity: 0; transform: scale(0.76) translateY(10px); }
+      100% { opacity: 1; transform: scale(1) translateY(0); }
     }
 
     .pop-img {
-      width: 42px; height: 42px; border-radius: 10px;
-      background: rgba(15, 23, 42, 0.78); display: flex;
-      align-items: center; justify-content: center; overflow: hidden; flex-shrink: 0; font-size: 20px;
+      width: 38px; height: 38px; border-radius: 999px;
+      background: rgba(15, 23, 42, 0.45); display: flex;
+      align-items: center; justify-content: center; overflow: hidden; flex-shrink: 0; font-size: 18px;
+      border: 1px solid rgba(255, 255, 255, 0.25);
     }
     .pop-img img { width: 100%; height: 100%; object-fit: contain; }
 
@@ -774,11 +770,11 @@
     }
     .modal-box.center { text-align: center; width: 350px; }
 
-    /* MODAL LOG RIWAYAT TANGKAPAN */
+    /* MODAL LOG RIWAYAT TANGKAPAN LENGKAP */
     .history-modal-box {
-      width: 780px;
+      width: 840px;
       max-width: 100%;
-      max-height: 82vh;
+      max-height: 84vh;
       display: flex;
       flex-direction: column;
       gap: 10px;
@@ -787,9 +783,8 @@
       overflow-y: auto;
       display: flex;
       flex-direction: column;
-      gap: 6px;
+      gap: 7px;
       padding-right: 4px;
-      font-family: Consolas, "Courier New", monospace;
       font-size: 12px;
     }
     .history-item {
@@ -798,40 +793,58 @@
       justify-content: space-between;
       gap: 10px;
       background: #121624;
-      border: 1px solid rgba(148, 163, 184, 0.22);
-      border-radius: 10px;
-      padding: 8px 10px;
+      border: 1px solid rgba(148, 163, 184, 0.24);
+      border-radius: 12px;
+      padding: 8px 11px;
       line-height: 1.35;
     }
     .history-item-left {
       display: flex;
       align-items: center;
-      gap: 9px;
+      gap: 10px;
       min-width: 0;
       flex: 1;
     }
     .history-thumb {
-      width: 34px;
-      height: 34px;
-      border-radius: 8px;
+      width: 44px;
+      height: 44px;
+      border-radius: 10px;
       background: #1e293b;
+      border: 1px solid rgba(148, 163, 184, 0.25);
       display: flex;
       align-items: center;
       justify-content: center;
       overflow: hidden;
       flex-shrink: 0;
-      font-size: 16px;
+      font-size: 18px;
     }
     .history-thumb img { width: 100%; height: 100%; object-fit: contain; }
+    .history-badges {
+      display: inline-flex;
+      flex-wrap: wrap;
+      gap: 4px;
+      margin-top: 4px;
+    }
+    .h-tag {
+      font-size: 10px;
+      font-weight: 800;
+      padding: 1px 7px;
+      border-radius: 999px;
+      border: 1px solid transparent;
+    }
+    .h-tag-big { background: rgba(56, 189, 248, 0.16); color: #7dd3fc; border-color: rgba(56, 189, 248, 0.45); }
+    .h-tag-shiny { background: rgba(250, 204, 21, 0.16); color: #fde047; border-color: rgba(250, 204, 21, 0.45); }
+    .h-tag-mut { background: rgba(192, 132, 252, 0.18); color: #f0abfc; border-color: rgba(192, 132, 252, 0.45); }
+    .h-tag-none { background: rgba(100, 116, 139, 0.16); color: #94a3b8; border-color: rgba(148, 163, 184, 0.25); }
     .history-pts-tag {
       font-weight: 900;
+      font-size: 13px;
       color: #4ade80;
       white-space: nowrap;
-      background: rgba(22, 163, 74, 0.16);
-      border: 1px solid rgba(74, 222, 128, 0.45);
-      border-radius: 7px;
-      padding: 3px 8px;
-      font-family: "Segoe UI", system-ui, sans-serif;
+      background: rgba(22, 163, 74, 0.18);
+      border: 1px solid rgba(74, 222, 128, 0.5);
+      border-radius: 9px;
+      padding: 4px 10px;
     }
 
     .f-group { margin-bottom: 10px; }
@@ -886,7 +899,7 @@
 <body>
   <div id="startFlashOverlay" class="start-flash-overlay">
     <div class="start-burst-box">
-      <div class="start-burst-title">GALATAMA DIMULAI!</div>
+      <div class="start-burst-title">GALATAMA DIMULAI, LETS GOO!</div>
       <div class="start-burst-sub">Siapkan pancingan terbaikmu &amp; raih Top 1!</div>
     </div>
   </div>
@@ -1107,12 +1120,12 @@
     </div>
   </div>
 
-  <!-- MODAL LOG RIWAYAT TANGKAPAN -->
+  <!-- MODAL LOG RIWAYAT TANGKAPAN LENGKAP -->
   <div id="historyModal" class="modal-bg">
     <div class="modal-box history-modal-box">
       <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;">
-        <div style="font-weight:900;font-size:15px;">📜 Log Riwayat Tangkapan</div>
-        <span id="historyCountLabel" style="font-size:11.5px;color:#7dd3fc;font-weight:700;">0 data</span>
+        <div style="font-weight:900;font-size:15px;">📜 Log Riwayat Tangkapan (Detail Koreksi)</div>
+        <span id="historyCountLabel" style="font-size:11.5px;color:#7dd3fc;font-weight:700;">0 tangkapan</span>
       </div>
       <div id="historyList" class="history-list">
         <div style="color:#94a3b8;padding:10px;">Belum ada riwayat tangkapan.</div>
@@ -1123,8 +1136,8 @@
     </div>
   </div>
 
-  <!-- STACK NOTIFIKASI TANGKAPAN BERTUMPUK (MAKS 7) -->
-  <div id="catchStackContainer" class="catch-stack-container"></div>
+  <!-- STAGE GELEMBUNG TANGKAPAN RANDOM WARNA-WARNI (MAKS 20) -->
+  <div id="catchBubbleStage" class="catch-bubble-stage"></div>
 
   <div id="grandFinale" class="grand-finale">
     <div class="finale-rays"></div>
@@ -1231,7 +1244,16 @@
 
     const TOTAL_SEATS = 19;
     const LEFT_COUNT = 10;
-    const MAX_STACKED_CATCHES = 7;
+    const MAX_BUBBLE_POPUPS = 20;
+
+    const BUBBLE_PALETTES = [
+      { bg: "rgba(14, 116, 144, 0.72)", border: "rgba(103, 232, 249, 0.85)", accent: "#a5f3fc" },
+      { bg: "rgba(109, 40, 217, 0.72)", border: "rgba(216, 180, 254, 0.85)", accent: "#f5d0fe" },
+      { bg: "rgba(4, 120, 87, 0.72)", border: "rgba(110, 231, 183, 0.85)", accent: "#a7f3d0" },
+      { bg: "rgba(180, 83, 9, 0.72)", border: "rgba(253, 224, 71, 0.85)", accent: "#fef08a" },
+      { bg: "rgba(190, 24, 93, 0.72)", border: "rgba(249, 168, 212, 0.85)", accent: "#fbcfe8" },
+      { bg: "rgba(29, 78, 216, 0.72)", border: "rgba(147, 197, 253, 0.85)", accent: "#bfdbfe" }
+    ];
 
     let seatSlots = Array.from({ length: TOTAL_SEATS }, () => null);
     let sessionMeta = { htm: "R10", note: "X8 - 70 MENIT", map: "Tropical Grove" };
@@ -1275,13 +1297,14 @@
     let catchesChildAddedInitialized = false;
     let processedCatchKeys = new Set();
     let recentCatchFingerprints = new Map();
-    let stackedCards = [];
-    let stackSeq = 0;
+    let bubblePopups = [];
+    let bubbleSeq = 0;
 
-    // SINGLE-VOICE LOCK (hanya 1 suara aktif agar tidak pernah tabrakan)
+    // SINGLE-VOICE LOCK: hanya 1 suara aktif agar tidak pernah tabrakan
     let lockedVoice = null;
     let singleSpeechTimer = null;
-    let voiceActiveBusy = false;
+    let activeSpeechId = 0;
+    let isSpeakingSingle = false;
 
     let rbxLookupTimer = null;
     let livePickedRobloxProfile = null;
@@ -1368,57 +1391,78 @@
       return /\b(id[-_]?id|indonesian|indonesia|damayanti|google indonesia)\b/i.test(`${v.lang || ""} ${v.name || ""}`);
     }
 
-    function resolveSingleVoice() {
+    function pickSingleLockedVoice() {
+      if (lockedVoice) return lockedVoice;
       if (!("speechSynthesis" in window)) return null;
       const voices = window.speechSynthesis.getVoices() || [];
-      if (!voices.length) return lockedVoice;
+      if (!voices.length) return null;
 
       const blocked = /\b(male|man|david|mark|daniel|arthur|fred|alex|jorge|diego|robot|whisper|ravi|english|en[-_]us|en[-_]gb|zira|samantha|aria)\b/i;
       const idVoices = voices.filter((v) => isIndonesianVoice(v));
       const idFemale = idVoices.find((v) => /\b(female|woman|girl|damayanti|ayu|indonesia)\b/i.test(v.name));
-      if (idFemale) return idFemale;
-      if (idVoices.length > 0) return idVoices[0];
-
+      if (idFemale) {
+        lockedVoice = idFemale;
+        return lockedVoice;
+      }
+      if (idVoices.length > 0) {
+        lockedVoice = idVoices[0];
+        return lockedVoice;
+      }
       const nonBlocked = voices.find((v) => !blocked.test(`${v.name} ${v.lang}`));
-      return nonBlocked || voices[0] || null;
+      lockedVoice = nonBlocked || voices[0] || null;
+      return lockedVoice;
     }
 
     if ("speechSynthesis" in window) {
       window.speechSynthesis.onvoiceschanged = () => {
-        lockedVoice = resolveSingleVoice();
+        if (!lockedVoice) pickSingleLockedVoice();
       };
     }
 
-    // Selalu membatalkan suara sebelumnya & memutar tepat 1 suara saja
+    function stopAllSingleVoice() {
+      activeSpeechId += 1;
+      isSpeakingSingle = false;
+      clearTimeout(singleSpeechTimer);
+      try {
+        if ("speechSynthesis" in window) {
+          window.speechSynthesis.cancel();
+        }
+      } catch (_) {}
+    }
+
+    // Jika ada suara sedang jalan, hentikan suara lama dan jalankan hanya 1 suara baru
     function speakSingleVoice(text) {
       if (!voiceOn || !text || !("speechSynthesis" in window)) return;
-      clearTimeout(singleSpeechTimer);
-      try { window.speechSynthesis.cancel(); } catch (_) {}
-      voiceActiveBusy = false;
+      stopAllSingleVoice();
+      const mySpeechId = activeSpeechId;
 
       singleSpeechTimer = setTimeout(() => {
-        if (!voiceOn || voiceActiveBusy) return;
-        lockedVoice = resolveSingleVoice();
-        voiceActiveBusy = true;
+        if (!voiceOn || mySpeechId !== activeSpeechId || isSpeakingSingle) return;
+        const chosen = pickSingleLockedVoice();
+        isSpeakingSingle = true;
         try {
           const utter = new SpeechSynthesisUtterance(text);
-          if (lockedVoice) {
-            utter.voice = lockedVoice;
-            utter.lang = lockedVoice.lang || "id-ID";
+          if (chosen) {
+            utter.voice = chosen;
+            utter.lang = chosen.lang || "id-ID";
           } else {
             utter.lang = "id-ID";
           }
-          utter.pitch = 1.14;
+          utter.pitch = 1.12;
           utter.rate = 1.04;
           utter.volume = 1.0;
 
-          utter.onend = () => { voiceActiveBusy = false; };
-          utter.onerror = () => { voiceActiveBusy = false; };
+          utter.onend = () => {
+            if (mySpeechId === activeSpeechId) isSpeakingSingle = false;
+          };
+          utter.onerror = () => {
+            if (mySpeechId === activeSpeechId) isSpeakingSingle = false;
+          };
           window.speechSynthesis.speak(utter);
         } catch (_) {
-          voiceActiveBusy = false;
+          isSpeakingSingle = false;
         }
-      }, 90);
+      }, 75);
     }
 
     function playTingTingTing() {
@@ -1723,7 +1767,7 @@
     function openGrandFinale(ranked) {
       if (finaleShownForSession) return;
       finaleShownForSession = true;
-      clearAllCatchCards();
+      clearAllCatchBubbles();
 
       const finale = document.getElementById("grandFinale");
       const grid = document.getElementById("finaleGrid");
@@ -2086,6 +2130,22 @@
       render();
     };
 
+    function detectHistoryModifiers(item) {
+      const combined = `${item.fish || ""} ${item.rarity || ""} ${item.mutation || ""} ${item.breakdown || ""}`.toLowerCase();
+      const hasBig = /\bbig\b/i.test(combined);
+      const hasShiny = /\bshiny\b/i.test(combined);
+      let mutName = "";
+      if (item.mutation && !["-", "none", "normal", "no mutation"].includes(String(item.mutation).trim().toLowerCase())) {
+        mutName = String(item.mutation).trim();
+      } else {
+        const m = combined.match(/mutation\s*:\s*([a-z0-9_ -]+?)(?:\s*\+|\s*\||$)/i);
+        if (m && m[1] && !["-", "none", "normal"].includes(m[1].trim().toLowerCase())) {
+          mutName = m[1].trim();
+        }
+      }
+      return { hasBig, hasShiny, mutName };
+    }
+
     function renderHistoryModal() {
       const listEl = document.getElementById("historyList");
       const countEl = document.getElementById("historyCountLabel");
@@ -2120,21 +2180,29 @@
         const timeStr = item.createdAt
           ? new Date(Number(item.createdAt)).toLocaleTimeString("id-ID", { hour: "2-digit", minute: "2-digit", second: "2-digit" })
           : "--:--:--";
-        const rarityTxt = item.rarity ? ` | Rarity : ${item.rarity}` : "";
-        const weightTxt = item.weight && item.weight !== "-" ? ` | ${item.weight}` : "";
-        const imgLabel = item.imageUrl ? "ada" : "tidak ada";
+        const mods = detectHistoryModifiers(item);
+        const tags = [];
+        if (mods.hasBig) tags.push(`<span class="h-tag h-tag-big">BIG</span>`);
+        if (mods.hasShiny) tags.push(`<span class="h-tag h-tag-shiny">SHINY</span>`);
+        if (mods.mutName) tags.push(`<span class="h-tag h-tag-mut">MUTASI: ${mods.mutName.toUpperCase()}</span>`);
+        if (!tags.length) tags.push(`<span class="h-tag h-tag-none">POLOS</span>`);
+
+        const rarityTxt = item.rarity ? ` • ${item.rarity}` : "";
+        const weightTxt = item.weight && item.weight !== "-" ? ` • ${item.weight}` : "";
 
         const textWrap = document.createElement("div");
         textWrap.style.minWidth = "0";
         textWrap.innerHTML = `
-          <div style="color:#f8fafc;font-weight:700;word-break:break-word;">[${timeStr}] ${item.player || "-"} | ${item.fish || "-"}${rarityTxt}${weightTxt} | total : +${Number(item.points) || 0} pts (img : ${imgLabel})</div>
+          <div style="color:#f8fafc;font-weight:800;font-size:12.5px;">${item.player || "-"} <span style="color:#94a3b8;font-weight:600;font-size:11px;">[${timeStr}]</span></div>
+          <div style="color:#e2e8f0;font-size:12px;margin-top:1px;">🐟 <b>${item.fish || "-"}</b>${rarityTxt}${weightTxt}</div>
+          <div class="history-badges">${tags.join("")}</div>
         `;
 
         left.append(thumb, textWrap);
 
         const ptsBadge = document.createElement("div");
         ptsBadge.className = "history-pts-tag";
-        ptsBadge.textContent = `+${Number(item.points) || 0} pts`;
+        ptsBadge.textContent = `Total: +${Number(item.points) || 0} pts`;
 
         row.append(left, ptsBadge);
         listEl.appendChild(row);
@@ -2449,13 +2517,13 @@
       renderClock();
       triggerStartFullEffect();
       playStartFanfare();
-      speakSingleVoice("Waktu dimulai! Selamat memancing semuanya!");
+      speakSingleVoice("GALATAMA DIMULAI, LETS GOO");
     };
 
     document.getElementById("btnPause").onclick = () => {
       if (timerState.status === "RUNNING") {
         const rem = computeEffectiveRemaining();
-        clearAllCatchCards();
+        clearAllCatchBubbles();
         timerState = { ...timerState, status: "PAUSED", remainingSec: rem, endTimeMs: 0 };
         safeSetDb("galtam/session/timer", timerState);
         renderClock();
@@ -2478,7 +2546,7 @@
       playedMainTenSec.clear();
       lastTop1Key = "";
       finaleShownForSession = false;
-      clearAllCatchCards();
+      clearAllCatchBubbles();
       document.getElementById("grandFinale").classList.remove("show");
       timerState = {
         status: "IDLE",
@@ -2508,9 +2576,7 @@
       voiceOn = !voiceOn;
       e.target.textContent = `Suara: ${voiceOn ? "ON" : "OFF"}`;
       if (!voiceOn) {
-        clearTimeout(singleSpeechTimer);
-        voiceActiveBusy = false;
-        try { if ("speechSynthesis" in window) window.speechSynthesis.cancel(); } catch (_) {}
+        stopAllSingleVoice();
       }
     };
 
@@ -2518,32 +2584,60 @@
       document.getElementById("miniConfig").classList.toggle("open");
     };
 
-    function clearAllCatchCards() {
-      stackedCards.forEach((c) => {
-        clearTimeout(c.timer);
-        if (c.el && c.el.parentNode) c.el.parentNode.removeChild(c.el);
+    function clearAllCatchBubbles() {
+      bubblePopups.forEach((b) => {
+        clearTimeout(b.timer);
+        if (b.el && b.el.parentNode) b.el.parentNode.removeChild(b.el);
       });
-      stackedCards = [];
+      bubblePopups = [];
     }
 
-    function refreshStackedCardsVisual() {
-      const total = stackedCards.length;
-      stackedCards.forEach((entry, idx) => {
-        const isLatest = idx === total - 1;
-        entry.el.classList.toggle("latest-card", isLatest);
-        entry.el.style.zIndex = String(1000 + idx);
-        entry.el.style.opacity = isLatest ? "1" : "0.94";
-        entry.el.style.transform = "none";
-      });
+    // Posisi gelembung random namun aman agar tidak menutupi kolom poin di sisi kanan
+    function pickRandomSafeBubblePosition() {
+      const vw = Math.max(360, window.innerWidth || 1280);
+      const vh = Math.max(480, window.innerHeight || 720);
+      const cardW = Math.min(256, vw - 24);
+      const cardH = 82;
+
+      const minLeft = 14;
+      const maxLeft = Math.max(minLeft, Math.min(vw - cardW - 110, vw * 0.66));
+      const minTop = Math.max(120, vh * 0.24);
+      const maxTop = Math.max(minTop + 40, vh - cardH - 22);
+
+      let left = minLeft + Math.random() * Math.max(10, maxLeft - minLeft);
+      let top = minTop + Math.random() * Math.max(10, maxTop - minTop);
+
+      for (let attempt = 0; attempt < 6; attempt++) {
+        const candL = minLeft + Math.random() * Math.max(10, maxLeft - minLeft);
+        const candT = minTop + Math.random() * Math.max(10, maxTop - minTop);
+        const overlaps = bubblePopups.some((b) => {
+          const dx = Math.abs((b.left || 0) - candL);
+          const dy = Math.abs((b.top || 0) - candT);
+          return dx < cardW * 0.72 && dy < cardH * 0.78;
+        });
+        left = candL;
+        top = candT;
+        if (!overlaps) break;
+      }
+
+      return { left: Math.round(left), top: Math.round(top) };
     }
 
-    function addStackedCatchCard(item) {
+    function addRandomCatchBubble(item) {
       if (timerState.status !== "RUNNING") return;
 
-      const container = document.getElementById("catchStackContainer");
-      const id = ++stackSeq;
+      const stage = document.getElementById("catchBubbleStage");
+      const id = ++bubbleSeq;
+      const palette = BUBBLE_PALETTES[(id - 1) % BUBBLE_PALETTES.length];
+      const pos = pickRandomSafeBubblePosition();
+
       const card = document.createElement("div");
-      card.className = "catch-stack-card";
+      card.className = "catch-bubble-card";
+      card.style.left = `${pos.left}px`;
+      card.style.top = `${pos.top}px`;
+      card.style.background = palette.bg;
+      card.style.borderColor = palette.border;
+      card.style.zIndex = String(980 + (id % 50));
 
       const imgBox = document.createElement("div");
       imgBox.className = "pop-img";
@@ -2557,47 +2651,48 @@
         imgBox.textContent = "🐟";
       }
 
-      const locSuffix = item.location ? ` | 📍 ${item.location}` : "";
+      const locSuffix = item.location ? ` • 📍 ${item.location}` : "";
       const infoDiv = document.createElement("div");
       infoDiv.style.flex = "1";
       infoDiv.style.minWidth = "0";
       infoDiv.innerHTML = `
-        <div style="font-weight:900;font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${item.player || "-"}</div>
-        <div style="font-size:11px;color:#e2e8f0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${item.fish || "-"} • ${item.rarity || ""}</div>
-        <div style="font-weight:900;font-size:13.5px;color:#4ade80;">+${item.points || 0} pts</div>
-        <div style="font-size:10px;color:#cbd5e1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">Weight: ${item.weight || "-"} | Chance: ${item.chance || "-"}${locSuffix}</div>
+        <div style="font-weight:900;font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${item.player || "-"}</div>
+        <div style="font-size:10.5px;color:#f1f5f9;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${item.fish || "-"} • ${item.rarity || ""}</div>
+        <div style="font-weight:900;font-size:13px;color:${palette.accent};">+${item.points || 0} pts</div>
+        <div style="font-size:9.5px;color:#e2e8f0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${item.weight || "-"} | ${item.chance || "-"}${locSuffix}</div>
       `;
 
       card.append(imgBox, infoDiv);
-      container.appendChild(card);
+      stage.appendChild(card);
 
       const dismiss = () => {
-        const idx = stackedCards.findIndex((c) => c.id === id);
+        const idx = bubblePopups.findIndex((b) => b.id === id);
         if (idx !== -1) {
-          clearTimeout(stackedCards[idx].timer);
-          stackedCards.splice(idx, 1);
-          refreshStackedCardsVisual();
+          clearTimeout(bubblePopups[idx].timer);
+          bubblePopups.splice(idx, 1);
         }
         card.style.opacity = "0";
+        card.style.transform = "scale(0.84)";
         setTimeout(() => {
           if (card.parentNode) card.parentNode.removeChild(card);
-        }, 200);
+        }, 220);
       };
 
       const entry = {
         id,
         el: card,
-        timer: setTimeout(dismiss, 3400)
+        left: pos.left,
+        top: pos.top,
+        timer: setTimeout(dismiss, 3600)
       };
 
-      stackedCards.push(entry);
-      if (stackedCards.length > MAX_STACKED_CATCHES) {
-        const oldest = stackedCards.shift();
+      bubblePopups.push(entry);
+      if (bubblePopups.length > MAX_BUBBLE_POPUPS) {
+        const oldest = bubblePopups.shift();
         clearTimeout(oldest.timer);
         if (oldest.el && oldest.el.parentNode) oldest.el.parentNode.removeChild(oldest.el);
       }
 
-      refreshStackedCardsVisual();
       playTingTingTing();
     }
 
@@ -2608,7 +2703,7 @@
       if (key && processedCatchKeys.has(key)) return;
       if (key) {
         processedCatchKeys.add(key);
-        if (processedCatchKeys.size > 400) {
+        if (processedCatchKeys.size > 600) {
           const first = processedCatchKeys.values().next().value;
           processedCatchKeys.delete(first);
         }
@@ -2623,7 +2718,7 @@
       if (recentCatchFingerprints.has(fp)) return;
       recentCatchFingerprints.set(fp, now);
 
-      addStackedCatchCard(val);
+      addRandomCatchBubble(val);
     }
 
     if (firebaseReady && db) {
@@ -2655,7 +2750,7 @@
             timerState.remainingSec = computeEffectiveRemaining();
           }
           if (timerState.status !== "RUNNING") {
-            clearAllCatchCards();
+            clearAllCatchBubbles();
           }
         }
         totalCatches = Number(val.totalCatches) || 0;
@@ -2675,7 +2770,7 @@
         }
       });
 
-      db.ref("galtam/catches").limitToLast(100).on("value", (snap) => {
+      db.ref("galtam/catches").limitToLast(150).on("value", (snap) => {
         const raw = snap.val() || {};
         catchHistoryList = Object.entries(raw).map(([k, v]) => ({ id: k, ...(v || {}) }));
         if (document.getElementById("historyModal").classList.contains("show")) {
@@ -2683,7 +2778,7 @@
         }
       });
 
-      db.ref("galtam/catches").limitToLast(1).on("child_added", (snap) => {
+      db.ref("galtam/catches").limitToLast(25).on("child_added", (snap) => {
         const val = snap.val();
         if (!val) return;
         if (!catchesChildAddedInitialized) {
