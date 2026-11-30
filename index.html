@@ -662,7 +662,7 @@
     }
     .seat-pts.zero-pts { color: #64748b; background: #f1f5f9; border-color: #cbd5e1; box-shadow: none; }
 
-    /* GELEMBUNG POPUP RANDOM TRANSPARAN WARNA-WARNI (MAKS 20, TIDAK MENUTUPI POIN) */
+    /* GELEMBUNG LUCU TRANSPARAN KHUSUS AREA KURSI (TIDAK KE ATAS PODIUM & TIDAK MENUTUPI POIN) */
     .catch-bubble-stage {
       position: fixed;
       inset: 0;
@@ -673,32 +673,45 @@
 
     .catch-bubble-card {
       position: fixed;
-      width: 256px;
+      width: 248px;
       max-width: calc(100vw - 24px);
       backdrop-filter: blur(7px);
       -webkit-backdrop-filter: blur(7px);
       color: #ffffff;
-      border-width: 1.5px;
-      border-style: solid;
-      border-radius: 20px;
-      padding: 8px 11px;
+      border-width: 2px;
+      border-style: dashed;
+      border-radius: 26px 22px 26px 14px;
+      padding: 7px 11px;
       display: flex;
       gap: 8px;
       align-items: center;
-      box-shadow: 0 10px 24px rgba(15, 23, 42, 0.24);
-      animation: bubblePopIn 0.28s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+      box-shadow: 0 10px 22px rgba(15, 23, 42, 0.18), inset 0 2px 8px rgba(255, 255, 255, 0.22);
+      animation: cuteBubbleWobble 0.36s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
       transition: opacity 0.24s ease, transform 0.24s ease;
     }
-    @keyframes bubblePopIn {
-      0% { opacity: 0; transform: scale(0.76) translateY(10px); }
-      100% { opacity: 1; transform: scale(1) translateY(0); }
+    @keyframes cuteBubbleWobble {
+      0% { opacity: 0; transform: scale(0.68) rotate(-4deg) translateY(10px); }
+      65% { opacity: 1; transform: scale(1.04) rotate(1.5deg) translateY(-2px); }
+      100% { opacity: 1; transform: scale(1) rotate(0deg) translateY(0); }
+    }
+
+    .cute-sticker-badge {
+      position: absolute;
+      top: -8px;
+      right: 10px;
+      font-size: 11px;
+      line-height: 1;
+      padding: 2px 6px;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.72);
+      border: 1px solid rgba(255, 255, 255, 0.35);
     }
 
     .pop-img {
-      width: 38px; height: 38px; border-radius: 999px;
-      background: rgba(15, 23, 42, 0.45); display: flex;
+      width: 36px; height: 36px; border-radius: 999px;
+      background: rgba(255, 255, 255, 0.2); display: flex;
       align-items: center; justify-content: center; overflow: hidden; flex-shrink: 0; font-size: 18px;
-      border: 1px solid rgba(255, 255, 255, 0.25);
+      border: 1.5px solid rgba(255, 255, 255, 0.45);
     }
     .pop-img img { width: 100%; height: 100%; object-fit: contain; }
 
@@ -835,6 +848,7 @@
     .h-tag-big { background: rgba(56, 189, 248, 0.16); color: #7dd3fc; border-color: rgba(56, 189, 248, 0.45); }
     .h-tag-shiny { background: rgba(250, 204, 21, 0.16); color: #fde047; border-color: rgba(250, 204, 21, 0.45); }
     .h-tag-mut { background: rgba(192, 132, 252, 0.18); color: #f0abfc; border-color: rgba(192, 132, 252, 0.45); }
+    .h-tag-bonus { background: rgba(244, 114, 182, 0.18); color: #f9a8d4; border-color: rgba(244, 114, 182, 0.45); }
     .h-tag-none { background: rgba(100, 116, 139, 0.16); color: #94a3b8; border-color: rgba(148, 163, 184, 0.25); }
     .history-pts-tag {
       font-weight: 900;
@@ -899,7 +913,7 @@
 <body>
   <div id="startFlashOverlay" class="start-flash-overlay">
     <div class="start-burst-box">
-      <div class="start-burst-title">GALATAMA DIMULAI, LETS GOO!</div>
+      <div class="start-burst-title">Galatama Dimulai</div>
       <div class="start-burst-sub">Siapkan pancingan terbaikmu &amp; raih Top 1!</div>
     </div>
   </div>
@@ -938,6 +952,7 @@
           <button type="button" id="btnReset" class="btn-reset">Reset</button>
           <button type="button" id="btnResetPlayers" class="btn-reset-players">Reset Pemain</button>
           <button type="button" id="btnVoice">Suara: ON</button>
+          <button type="button" id="btnRobotVoice" title="Matikan suara robot TTS jika hanya ingin nada musik">Robot: OFF</button>
         </div>
       </div>
 
@@ -1041,7 +1056,7 @@
     </div>
   </div>
 
-  <div class="bottom-zone">
+  <div class="bottom-zone" id="bottomZone">
     <div class="wrap">
       <div class="board-meta-top">
         <span id="serverSyncInfo">Server Update: BIN/OB + Kontrol Manual</span>
@@ -1136,7 +1151,7 @@
     </div>
   </div>
 
-  <!-- STAGE GELEMBUNG TANGKAPAN RANDOM WARNA-WARNI (MAKS 20) -->
+  <!-- STAGE GELEMBUNG LUCU TRANSPARAN KHUSUS AREA KURSI (MAKS 20) -->
   <div id="catchBubbleStage" class="catch-bubble-stage"></div>
 
   <div id="grandFinale" class="grand-finale">
@@ -1246,13 +1261,13 @@
     const LEFT_COUNT = 10;
     const MAX_BUBBLE_POPUPS = 20;
 
-    const BUBBLE_PALETTES = [
-      { bg: "rgba(14, 116, 144, 0.72)", border: "rgba(103, 232, 249, 0.85)", accent: "#a5f3fc" },
-      { bg: "rgba(109, 40, 217, 0.72)", border: "rgba(216, 180, 254, 0.85)", accent: "#f5d0fe" },
-      { bg: "rgba(4, 120, 87, 0.72)", border: "rgba(110, 231, 183, 0.85)", accent: "#a7f3d0" },
-      { bg: "rgba(180, 83, 9, 0.72)", border: "rgba(253, 224, 71, 0.85)", accent: "#fef08a" },
-      { bg: "rgba(190, 24, 93, 0.72)", border: "rgba(249, 168, 212, 0.85)", accent: "#fbcfe8" },
-      { bg: "rgba(29, 78, 216, 0.72)", border: "rgba(147, 197, 253, 0.85)", accent: "#bfdbfe" }
+    const CUTE_BUBBLE_THEMES = [
+      { bg: "rgba(236, 72, 153, 0.56)", border: "rgba(251, 207, 232, 0.9)", accent: "#fdf2f8", sticker: "🫧✨" },
+      { bg: "rgba(14, 165, 233, 0.56)", border: "rgba(186, 230, 253, 0.9)", accent: "#f0f9ff", sticker: "🐠💫" },
+      { bg: "rgba(139, 92, 246, 0.56)", border: "rgba(221, 214, 254, 0.9)", accent: "#f5f3ff", sticker: "🎀⭐" },
+      { bg: "rgba(16, 185, 129, 0.56)", border: "rgba(167, 243, 208, 0.9)", accent: "#ecfdf5", sticker: "🍀🫧" },
+      { bg: "rgba(245, 158, 11, 0.56)", border: "rgba(254, 243, 199, 0.9)", accent: "#fffbeb", sticker: "🍯✨" },
+      { bg: "rgba(99, 102, 241, 0.56)", border: "rgba(199, 210, 254, 0.9)", accent: "#eef2ff", sticker: "🌙💫" }
     ];
 
     let seatSlots = Array.from({ length: TOTAL_SEATS }, () => null);
@@ -1282,7 +1297,8 @@
       note: "BIN Extra time +10 menit"
     };
 
-    let voiceOn = true;
+    let soundEffectsOn = true;
+    let robotTtsOn = false; // Default OFF agar suara robot tidak ngikut terus
     let lastTop1Key = "";
     let lastPodiumSig = "";
     let prevRankByKey = new Map();
@@ -1300,7 +1316,7 @@
     let bubblePopups = [];
     let bubbleSeq = 0;
 
-    // SINGLE-VOICE LOCK: hanya 1 suara aktif agar tidak pernah tabrakan
+    // SINGLE-VOICE LOCK: hanya 1 suara aktif jika robotTtsOn = true
     let lockedVoice = null;
     let singleSpeechTimer = null;
     let activeSpeechId = 0;
@@ -1319,7 +1335,7 @@
     }
 
     function playTone(freq, duration = 0.08, type = "sine", vol = 0.07, delay = 0) {
-      if (!voiceOn) return;
+      if (!soundEffectsOn) return;
       try {
         const ctx = getAudioCtx();
         if (!ctx) return;
@@ -1338,7 +1354,7 @@
     }
 
     function playDramaticTingTing(secLeft) {
-      if (!voiceOn) return;
+      if (!soundEffectsOn) return;
       const pitchBoost = 1 + ((10 - Math.min(10, Math.max(1, secLeft))) * 0.03);
       playTone(1174.66 * pitchBoost, 0.14, "sine", 0.16, 0);
       playTone(1760.0 * pitchBoost, 0.24, "triangle", 0.15, 0.07);
@@ -1348,19 +1364,19 @@
     }
 
     function playLeleStartSound() {
-      if (!voiceOn) return;
+      if (!soundEffectsOn) return;
       [587.33, 783.99, 1046.5, 1318.5].forEach((freq, idx) => {
         playTone(freq, idx === 3 ? 0.28 : 0.12, idx === 3 ? "triangle" : "sine", 0.14, idx * 0.07);
       });
-      speakSingleVoice("Sesi lele dimulai!");
+      speakSingleVoice("Sesi lele dimulai");
     }
 
     function playLeleEndCloseSound() {
-      if (!voiceOn) return;
+      if (!soundEffectsOn) return;
       [1046.5, 783.99, 587.33, 440.0].forEach((freq, idx) => {
         playTone(freq, idx === 3 ? 0.34 : 0.14, idx % 2 === 0 ? "sine" : "triangle", 0.15, idx * 0.09);
       });
-      speakSingleVoice("Waktu lele habis, sesi ditutup!");
+      speakSingleVoice("Waktu lele habis");
     }
 
     function playButtonClickTone(kind = "default") {
@@ -1430,14 +1446,14 @@
       } catch (_) {}
     }
 
-    // Jika ada suara sedang jalan, hentikan suara lama dan jalankan hanya 1 suara baru
+    // Hanya memutar suara robot jika soundEffectsOn && robotTtsOn aktif, dan selalu 1 suara saja
     function speakSingleVoice(text) {
-      if (!voiceOn || !text || !("speechSynthesis" in window)) return;
+      if (!soundEffectsOn || !robotTtsOn || !text || !("speechSynthesis" in window)) return;
       stopAllSingleVoice();
       const mySpeechId = activeSpeechId;
 
       singleSpeechTimer = setTimeout(() => {
-        if (!voiceOn || mySpeechId !== activeSpeechId || isSpeakingSingle) return;
+        if (!soundEffectsOn || !robotTtsOn || mySpeechId !== activeSpeechId || isSpeakingSingle) return;
         const chosen = pickSingleLockedVoice();
         isSpeakingSingle = true;
         try {
@@ -1448,8 +1464,8 @@
           } else {
             utter.lang = "id-ID";
           }
-          utter.pitch = 1.12;
-          utter.rate = 1.04;
+          utter.pitch = 1.05;
+          utter.rate = 1.0;
           utter.volume = 1.0;
 
           utter.onend = () => {
@@ -1462,23 +1478,23 @@
         } catch (_) {
           isSpeakingSingle = false;
         }
-      }, 75);
+      }, 60);
     }
 
     function playTingTingTing() {
-      if (!voiceOn) return;
+      if (!soundEffectsOn) return;
       [1046.5, 1318.5, 1567.98].forEach((freq, i) => playTone(freq, 0.22, "sine", 0.12, i * 0.09));
     }
 
     function playStartFanfare() {
-      if (!voiceOn) return;
+      if (!soundEffectsOn) return;
       [523.25, 659.25, 783.99, 1046.5, 1318.5].forEach((freq, idx) => {
         playTone(freq, idx === 4 ? 0.4 : 0.15, idx === 4 ? "triangle" : "sine", 0.14, idx * 0.08);
       });
     }
 
     function playApplauseCheer() {
-      if (!voiceOn) return;
+      if (!soundEffectsOn) return;
       try {
         const ctx = getAudioCtx();
         if (!ctx) return;
@@ -1508,7 +1524,7 @@
     }
 
     function playAlertChime() {
-      if (!voiceOn) return;
+      if (!soundEffectsOn) return;
       [880, 1174.66].forEach((freq, i) => playTone(freq, 0.2, "triangle", 0.13, i * 0.13));
     }
 
@@ -1751,9 +1767,9 @@
 
       if (timerState.phase === "EXTRA_TIME") return;
       const marks = [
-        { sec: 10 * 60, msg: "Perhatian! Waktu tersisa 10 menit lagi ya!" },
-        { sec: 5 * 60, msg: "Semangat! Sisa waktu tinggal 5 menit!" },
-        { sec: 60, msg: "Satu menit terakhir! Ayo kebut tangkapannya!" }
+        { sec: 10 * 60, msg: "Sisa waktu 10 menit" },
+        { sec: 5 * 60, msg: "Sisa waktu 5 menit" },
+        { sec: 60, msg: "Satu menit terakhir" }
       ];
       for (const m of marks) {
         if (rem === m.sec && !announcedMarks.has(m.sec)) {
@@ -1792,7 +1808,7 @@
       void finale.offsetWidth;
       finale.classList.add("show");
       playApplauseCheer();
-      speakSingleVoice("Waktu Galatama selesai! Selamat buat para juara!");
+      speakSingleVoice("Galatama selesai");
     }
 
     document.getElementById("btnBackBoard").onclick = () => {
@@ -1868,7 +1884,7 @@
       if (timerState.status === "RUNNING" && top1 && top1.key !== lastTop1Key) {
         if (lastTop1Key !== "") {
           playAlertChime();
-          speakSingleVoice(`${top1.displayName} Nomor 1 nih`);
+          speakSingleVoice(`${top1.displayName} memimpin`);
         }
         lastTop1Key = top1.key;
       }
@@ -2130,6 +2146,15 @@
       render();
     };
 
+    function getBaseRarityPoints(rarityText) {
+      const rLower = String(rarityText || "").toLowerCase();
+      if (rLower.includes("forgotten")) return Number(pointRules.forgottens ?? 10);
+      if (rLower.includes("secret")) return Number(pointRules.secret ?? 5);
+      if (rLower.includes("mythic")) return Number(pointRules.mythical ?? 2);
+      if (rLower.includes("legend")) return Number(pointRules.legendary ?? 1);
+      return 0;
+    }
+
     function detectHistoryModifiers(item) {
       const combined = `${item.fish || ""} ${item.rarity || ""} ${item.mutation || ""} ${item.breakdown || ""}`.toLowerCase();
       const hasBig = /\bbig\b/i.test(combined);
@@ -2143,7 +2168,12 @@
           mutName = m[1].trim();
         }
       }
-      return { hasBig, hasShiny, mutName };
+
+      const pts = Number(item.points) || 0;
+      const basePts = getBaseRarityPoints(item.rarity);
+      const extraDiff = pts - basePts;
+
+      return { hasBig, hasShiny, mutName, extraDiff };
     }
 
     function renderHistoryModal() {
@@ -2185,7 +2215,12 @@
         if (mods.hasBig) tags.push(`<span class="h-tag h-tag-big">BIG</span>`);
         if (mods.hasShiny) tags.push(`<span class="h-tag h-tag-shiny">SHINY</span>`);
         if (mods.mutName) tags.push(`<span class="h-tag h-tag-mut">MUTASI: ${mods.mutName.toUpperCase()}</span>`);
-        if (!tags.length) tags.push(`<span class="h-tag h-tag-none">POLOS</span>`);
+        if (!tags.length && mods.extraDiff > 0) {
+          tags.push(`<span class="h-tag h-tag-bonus">BONUS MODIFIER +${mods.extraDiff} PTS</span>`);
+        }
+        if (!tags.length) {
+          tags.push(`<span class="h-tag h-tag-none">DASAR (${Number(item.points) || 0} PTS)</span>`);
+        }
 
         const rarityTxt = item.rarity ? ` • ${item.rarity}` : "";
         const weightTxt = item.weight && item.weight !== "-" ? ` • ${item.weight}` : "";
@@ -2450,7 +2485,7 @@
       seatSlots[editingIdx] = payload;
       safeSetDb(`galtam/session/seats/${editingIdx}`, payload);
       document.getElementById("seatModal").classList.remove("show");
-      speakSingleVoice(`${finalName} terdaftar di kursi ${seatNumber}`);
+      speakSingleVoice(`${finalName} masuk kursi ${seatNumber}`);
       render();
     };
 
@@ -2517,7 +2552,7 @@
       renderClock();
       triggerStartFullEffect();
       playStartFanfare();
-      speakSingleVoice("GALATAMA DIMULAI, LETS GOO");
+      speakSingleVoice("Galatama Dimulai");
     };
 
     document.getElementById("btnPause").onclick = () => {
@@ -2573,9 +2608,17 @@
     };
 
     document.getElementById("btnVoice").onclick = (e) => {
-      voiceOn = !voiceOn;
-      e.target.textContent = `Suara: ${voiceOn ? "ON" : "OFF"}`;
-      if (!voiceOn) {
+      soundEffectsOn = !soundEffectsOn;
+      e.target.textContent = `Suara: ${soundEffectsOn ? "ON" : "OFF"}`;
+      if (!soundEffectsOn) {
+        stopAllSingleVoice();
+      }
+    };
+
+    document.getElementById("btnRobotVoice").onclick = (e) => {
+      robotTtsOn = !robotTtsOn;
+      e.target.textContent = `Robot: ${robotTtsOn ? "ON" : "OFF"}`;
+      if (!robotTtsOn) {
         stopAllSingleVoice();
       }
     };
@@ -2592,28 +2635,33 @@
       bubblePopups = [];
     }
 
-    // Posisi gelembung random namun aman agar tidak menutupi kolom poin di sisi kanan
-    function pickRandomSafeBubblePosition() {
+    // Batas atas gelembung dikunci di area daftar kursi (di bawah podium) & tidak menutupi kolom poin kanan
+    function pickSeatZoneRandomPosition() {
       const vw = Math.max(360, window.innerWidth || 1280);
       const vh = Math.max(480, window.innerHeight || 720);
-      const cardW = Math.min(256, vw - 24);
-      const cardH = 82;
+      const cardW = Math.min(248, vw - 24);
+      const cardH = 78;
 
-      const minLeft = 14;
-      const maxLeft = Math.max(minLeft, Math.min(vw - cardW - 110, vw * 0.66));
-      const minTop = Math.max(120, vh * 0.24);
-      const maxTop = Math.max(minTop + 40, vh - cardH - 22);
+      const bottomZoneEl = document.getElementById("bottomZone");
+      const bzRect = bottomZoneEl ? bottomZoneEl.getBoundingClientRect() : null;
+      const minTop = bzRect
+        ? Math.max(80, Math.round(bzRect.top + 8))
+        : Math.max(260, Math.round(vh * 0.36));
+      const maxTop = Math.max(minTop + 24, vh - cardH - 16);
+
+      const minLeft = 12;
+      const maxLeft = Math.max(minLeft, Math.min(vw - cardW - 115, vw * 0.62));
 
       let left = minLeft + Math.random() * Math.max(10, maxLeft - minLeft);
       let top = minTop + Math.random() * Math.max(10, maxTop - minTop);
 
-      for (let attempt = 0; attempt < 6; attempt++) {
+      for (let attempt = 0; attempt < 7; attempt++) {
         const candL = minLeft + Math.random() * Math.max(10, maxLeft - minLeft);
         const candT = minTop + Math.random() * Math.max(10, maxTop - minTop);
         const overlaps = bubblePopups.some((b) => {
           const dx = Math.abs((b.left || 0) - candL);
           const dy = Math.abs((b.top || 0) - candT);
-          return dx < cardW * 0.72 && dy < cardH * 0.78;
+          return dx < cardW * 0.68 && dy < cardH * 0.72;
         });
         left = candL;
         top = candT;
@@ -2623,21 +2671,25 @@
       return { left: Math.round(left), top: Math.round(top) };
     }
 
-    function addRandomCatchBubble(item) {
+    function addCuteSeatBubble(item) {
       if (timerState.status !== "RUNNING") return;
 
       const stage = document.getElementById("catchBubbleStage");
       const id = ++bubbleSeq;
-      const palette = BUBBLE_PALETTES[(id - 1) % BUBBLE_PALETTES.length];
-      const pos = pickRandomSafeBubblePosition();
+      const theme = CUTE_BUBBLE_THEMES[(id - 1) % CUTE_BUBBLE_THEMES.length];
+      const pos = pickSeatZoneRandomPosition();
 
       const card = document.createElement("div");
       card.className = "catch-bubble-card";
       card.style.left = `${pos.left}px`;
       card.style.top = `${pos.top}px`;
-      card.style.background = palette.bg;
-      card.style.borderColor = palette.border;
+      card.style.background = theme.bg;
+      card.style.borderColor = theme.border;
       card.style.zIndex = String(980 + (id % 50));
+
+      const sticker = document.createElement("span");
+      sticker.className = "cute-sticker-badge";
+      sticker.textContent = theme.sticker;
 
       const imgBox = document.createElement("div");
       imgBox.className = "pop-img";
@@ -2657,12 +2709,12 @@
       infoDiv.style.minWidth = "0";
       infoDiv.innerHTML = `
         <div style="font-weight:900;font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${item.player || "-"}</div>
-        <div style="font-size:10.5px;color:#f1f5f9;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${item.fish || "-"} • ${item.rarity || ""}</div>
-        <div style="font-weight:900;font-size:13px;color:${palette.accent};">+${item.points || 0} pts</div>
-        <div style="font-size:9.5px;color:#e2e8f0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${item.weight || "-"} | ${item.chance || "-"}${locSuffix}</div>
+        <div style="font-size:10.5px;color:#f8fafc;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${item.fish || "-"} • ${item.rarity || ""}</div>
+        <div style="font-weight:900;font-size:13px;color:${theme.accent};">+${item.points || 0} pts</div>
+        <div style="font-size:9.5px;color:#f1f5f9;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${item.weight || "-"} | ${item.chance || "-"}${locSuffix}</div>
       `;
 
-      card.append(imgBox, infoDiv);
+      card.append(sticker, imgBox, infoDiv);
       stage.appendChild(card);
 
       const dismiss = () => {
@@ -2672,7 +2724,7 @@
           bubblePopups.splice(idx, 1);
         }
         card.style.opacity = "0";
-        card.style.transform = "scale(0.84)";
+        card.style.transform = "scale(0.82)";
         setTimeout(() => {
           if (card.parentNode) card.parentNode.removeChild(card);
         }, 220);
@@ -2718,7 +2770,7 @@
       if (recentCatchFingerprints.has(fp)) return;
       recentCatchFingerprints.set(fp, now);
 
-      addRandomCatchBubble(val);
+      addCuteSeatBubble(val);
     }
 
     if (firebaseReady && db) {
@@ -2811,7 +2863,7 @@
             };
             safeSetDb("galtam/session/timer", timerState);
             playAlertChime();
-            speakSingleVoice("Waktu utama habis! Masuk ke Extra Time khusus peserta BIN!");
+            speakSingleVoice("Masuk Extra Time");
             renderClock();
           } else {
             timerState = { ...timerState, status: "FINISHED", remainingSec: 0, endTimeMs: 0, finaleVisible: true };
