@@ -183,6 +183,7 @@
     .btn-resume { background: #0284c7; border-color: #38bdf8; color: #fff; }
     .btn-reset { background: #e11d48; border-color: #fb7185; color: #fff; }
     .btn-reset-players { background: #9f1239; border-color: #fda4af; color: #fff; }
+    .btn-history-log { background: #0f766e; border-color: #2dd4bf; color: #f0fdfa; }
 
     .config-toggle-row {
       display: flex;
@@ -225,7 +226,7 @@
       text-align: center;
     }
 
-    /* POPUP LELE MANDIRI DI TENGAH LAYAR & UKURAN DIPERBESAR */
+    /* POPUP LELE MANDIRI DI TENGAH LAYAR */
     .lele-overlay-card {
       position: fixed;
       left: 50%;
@@ -374,15 +375,23 @@
     }
     .start-burst-sub { margin-top: 6px; font-size: 14px; font-weight: 700; color: #e2e8f0; }
 
+    /* PODIUM + TRANSISI 3D */
     .podium-section {
       margin-top: 10px;
       background: radial-gradient(circle at 50% 0%, rgba(124, 58, 237, 0.2), rgba(24, 28, 44, 0.95) 75%);
       border: 1px solid var(--border-dark);
       border-radius: 18px;
       padding: 12px 14px;
+      perspective: 1100px;
     }
     .pod-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; font-size: 12.5px; font-weight: 800; }
-    .podium-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; align-items: stretch; }
+    .podium-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      align-items: stretch;
+      transform-style: preserve-3d;
+    }
     @media (max-width: 860px) { .podium-grid { grid-template-columns: 1fr; } }
 
     .pod-card {
@@ -396,7 +405,23 @@
       border: 1.5px solid rgba(255, 255, 255, 0.16);
       overflow: hidden;
       min-height: 112px;
-      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      transform-style: preserve-3d;
+      transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.45s ease, border-color 0.45s ease;
+    }
+    .pod-card.podium-3d-flip {
+      animation: podium3dShift 0.72s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    @keyframes podium3dShift {
+      0% {
+        transform: perspective(1000px) rotateY(-26deg) rotateX(8deg) translate3d(0, 10px, -24px) scale(0.95);
+        box-shadow: 0 24px 44px rgba(124, 58, 237, 0.45);
+      }
+      55% {
+        transform: perspective(1000px) rotateY(8deg) rotateX(-3deg) translate3d(0, -5px, 18px) scale(1.03);
+      }
+      100% {
+        transform: perspective(1000px) rotateY(0deg) rotateX(0deg) translate3d(0, 0, 0) scale(1);
+      }
     }
 
     .pod-body-side {
@@ -492,60 +517,26 @@
 
     .bottom-zone { background: var(--white-board); color: var(--text-dark); padding: 10px 14px 22px; position: relative; z-index: 10; }
     .board-meta-top {
-      display: grid;
-      grid-template-columns: 1fr auto 1fr;
+      display: flex;
+      justify-content: space-between;
       align-items: center;
+      flex-wrap: wrap;
       gap: 10px;
       margin-bottom: 8px;
-      min-height: 32px;
+      min-height: 26px;
       font-size: 12px;
       font-weight: 700;
       color: #64748b;
     }
-    #serverSyncInfo { justify-self: start; }
-    #catchSummary { justify-self: end; }
-
-    .active-events-dock {
-      justify-self: center;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      background: #151824;
-      border: 1.5px solid rgba(56, 189, 248, 0.55);
-      border-radius: 12px;
-      padding: 4px 8px;
-      min-height: 32px;
-      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.14);
-    }
-    .event-logo-slot {
-      width: 24px;
-      height: 24px;
-      border-radius: 7px;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      background: rgba(30, 41, 59, 0.95);
-      border: 1px solid rgba(148, 163, 184, 0.25);
-      animation: eventLogoPop 0.35s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-    .event-logo-slot.meteor { border-color: #38bdf8; box-shadow: 0 0 10px rgba(56, 189, 248, 0.5); background: linear-gradient(135deg, rgba(14, 165, 233, 0.32), rgba(250, 204, 21, 0.22)); }
-    .event-logo-slot.aurora { border-color: #4ade80; box-shadow: 0 0 10px rgba(74, 222, 128, 0.45); background: linear-gradient(135deg, rgba(34, 197, 94, 0.32), rgba(168, 85, 247, 0.22)); }
-    .event-logo-slot.bloodmoon { border-color: #f87171; box-shadow: 0 0 10px rgba(248, 113, 113, 0.5); background: linear-gradient(135deg, rgba(225, 29, 72, 0.32), rgba(124, 58, 237, 0.22)); }
-    .event-logo-slot.storm { border-color: #facc15; box-shadow: 0 0 10px rgba(250, 204, 21, 0.45); background: linear-gradient(135deg, rgba(234, 179, 8, 0.3), rgba(30, 58, 138, 0.32)); }
-    .event-logo-slot.kraken { border-color: #c084fc; box-shadow: 0 0 10px rgba(192, 132, 252, 0.5); background: linear-gradient(135deg, rgba(126, 34, 206, 0.34), rgba(6, 182, 212, 0.22)); }
-    .event-logo-slot svg { width: 17px; height: 17px; display: block; }
-    @keyframes eventLogoPop { 0% { transform: scale(0.5); opacity: 0; } 100% { transform: scale(1); opacity: 1; } }
 
     .seats-columns { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; align-items: start; }
     @media (max-width: 1060px) {
       .seats-columns { grid-template-columns: 1fr; }
-      .board-meta-top { grid-template-columns: 1fr; justify-items: center; }
-      #serverSyncInfo, #catchSummary { justify-self: center; }
+      .board-meta-top { justify-content: center; }
     }
 
     .seat-col { display: flex; flex-direction: column; gap: 5px; }
 
-    /* BARIS KURSI DIRAPATKAN AGAR TETAP SATU BARIS & PTS SEJAJAR DI KANAN */
     .seat-row {
       display: grid;
       grid-template-columns: 36px 32px minmax(110px, 1fr) auto auto auto auto auto auto;
@@ -671,41 +662,47 @@
     }
     .seat-pts.zero-pts { color: #64748b; background: #f1f5f9; border-color: #cbd5e1; box-shadow: none; }
 
-    /* POPUP NOTIF BERTUMPUK (LAYER STACK) */
+    /* POPUP NOTIF BERTUMPUK MAKS 7 KARTU - SEMUA TERLIHAT & TERBACA */
     .catch-stack-container {
       position: fixed;
       left: 50%;
-      top: 50%;
+      top: 52%;
       transform: translate(-50%, -50%);
-      width: 380px;
-      max-width: calc(100vw - 32px);
-      height: 118px;
+      width: min(780px, calc(100vw - 28px));
       z-index: 999;
       pointer-events: none;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+      align-items: start;
+    }
+    @media (max-width: 640px) {
+      .catch-stack-container { grid-template-columns: 1fr; }
     }
 
     .catch-stack-card {
-      position: absolute;
-      left: 0;
-      right: 0;
-      top: 0;
-      background: rgba(21, 24, 36, 0.88);
+      background: rgba(21, 24, 36, 0.95);
       backdrop-filter: blur(8px);
       -webkit-backdrop-filter: blur(8px);
       color: #fff;
-      border: 2px solid rgba(192, 132, 252, 0.85);
-      border-radius: 18px;
-      padding: 12px 15px;
+      border: 1.5px solid rgba(192, 132, 252, 0.85);
+      border-radius: 14px;
+      padding: 8px 11px;
       display: flex;
-      gap: 12px;
+      gap: 9px;
       align-items: center;
-      transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.26s ease;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.42);
+      transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.22s ease;
+    }
+    .catch-stack-card.latest-card {
+      border-color: #fde047;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.52), 0 0 16px rgba(250, 204, 21, 0.35);
     }
 
     .pop-img {
-      width: 58px; height: 58px; border-radius: 12px;
-      background: rgba(15, 23, 42, 0.72); display: flex;
-      align-items: center; justify-content: center; overflow: hidden; flex-shrink: 0; font-size: 25px;
+      width: 42px; height: 42px; border-radius: 10px;
+      background: rgba(15, 23, 42, 0.78); display: flex;
+      align-items: center; justify-content: center; overflow: hidden; flex-shrink: 0; font-size: 20px;
     }
     .pop-img img { width: 100%; height: 100%; object-fit: contain; }
 
@@ -776,6 +773,67 @@
       box-shadow: 0 20px 50px rgba(0, 0, 0, 0.65);
     }
     .modal-box.center { text-align: center; width: 350px; }
+
+    /* MODAL LOG RIWAYAT TANGKAPAN */
+    .history-modal-box {
+      width: 780px;
+      max-width: 100%;
+      max-height: 82vh;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .history-list {
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      padding-right: 4px;
+      font-family: Consolas, "Courier New", monospace;
+      font-size: 12px;
+    }
+    .history-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: #121624;
+      border: 1px solid rgba(148, 163, 184, 0.22);
+      border-radius: 10px;
+      padding: 8px 10px;
+      line-height: 1.35;
+    }
+    .history-item-left {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      min-width: 0;
+      flex: 1;
+    }
+    .history-thumb {
+      width: 34px;
+      height: 34px;
+      border-radius: 8px;
+      background: #1e293b;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      flex-shrink: 0;
+      font-size: 16px;
+    }
+    .history-thumb img { width: 100%; height: 100%; object-fit: contain; }
+    .history-pts-tag {
+      font-weight: 900;
+      color: #4ade80;
+      white-space: nowrap;
+      background: rgba(22, 163, 74, 0.16);
+      border: 1px solid rgba(74, 222, 128, 0.45);
+      border-radius: 7px;
+      padding: 3px 8px;
+      font-family: "Segoe UI", system-ui, sans-serif;
+    }
+
     .f-group { margin-bottom: 10px; }
     .f-group label { display: block; font-size: 11.5px; font-weight: 700; color: #94a3b8; margin-bottom: 4px; }
     .f-group input { width: 100%; }
@@ -871,6 +929,7 @@
       </div>
 
       <div class="config-toggle-row">
+        <button type="button" id="btnOpenHistoryLog" class="btn-history-log">Log Riwayat Tangkapan</button>
         <button type="button" id="btnToggleConfig">Pengaturan (Opsional)</button>
       </div>
 
@@ -973,7 +1032,6 @@
     <div class="wrap">
       <div class="board-meta-top">
         <span id="serverSyncInfo">Server Update: BIN/OB + Kontrol Manual</span>
-        <div id="activeEventsDock" class="active-events-dock" title="Event Aktif (Maks. 5 Logo)"></div>
         <span id="catchSummary">0 Tangkapan</span>
       </div>
       <div class="seats-columns">
@@ -1049,7 +1107,23 @@
     </div>
   </div>
 
-  <!-- STACK NOTIFIKASI TANGKAPAN BERTUMPUK -->
+  <!-- MODAL LOG RIWAYAT TANGKAPAN -->
+  <div id="historyModal" class="modal-bg">
+    <div class="modal-box history-modal-box">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;">
+        <div style="font-weight:900;font-size:15px;">📜 Log Riwayat Tangkapan</div>
+        <span id="historyCountLabel" style="font-size:11.5px;color:#7dd3fc;font-weight:700;">0 data</span>
+      </div>
+      <div id="historyList" class="history-list">
+        <div style="color:#94a3b8;padding:10px;">Belum ada riwayat tangkapan.</div>
+      </div>
+      <div class="m-actions" style="margin-top:4px;">
+        <button type="button" id="btnCloseHistoryModal" class="btn-reset">Tutup</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- STACK NOTIFIKASI TANGKAPAN BERTUMPUK (MAKS 7) -->
   <div id="catchStackContainer" class="catch-stack-container"></div>
 
   <div id="grandFinale" class="grand-finale">
@@ -1157,53 +1231,8 @@
 
     const TOTAL_SEATS = 19;
     const LEFT_COUNT = 10;
-    const MAX_ACTIVE_EVENTS = 5;
+    const MAX_STACKED_CATCHES = 7;
 
-    const EVENT_CATALOG = {
-      meteor_shower: {
-        name: "Meteor Shower",
-        themeClass: "meteor",
-        svg: `<svg viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <path d="M27 5L14 14L17 17L27 5Z" fill="#38bdf8"/>
-          <path d="M25 9L12 18L15 21L25 9Z" fill="#6366f1"/>
-          <circle cx="11" cy="21" r="6" fill="#facc15"/>
-          <circle cx="10" cy="22" r="3.5" fill="#f97316"/>
-        </svg>`
-      },
-      aurora_borealis: {
-        name: "Aurora",
-        themeClass: "aurora",
-        svg: `<svg viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <path d="M5 12C10 6 16 18 27 9" stroke="#4ade80" stroke-width="3" stroke-linecap="round"/>
-          <path d="M5 20C12 13 18 24 27 16" stroke="#a855f7" stroke-width="2.6" stroke-linecap="round"/>
-        </svg>`
-      },
-      blood_moon: {
-        name: "Blood Moon",
-        themeClass: "bloodmoon",
-        svg: `<svg viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <circle cx="16" cy="16" r="9" fill="#ef4444"/>
-          <circle cx="19" cy="13" r="3" fill="#fca5a5" opacity="0.65"/>
-        </svg>`
-      },
-      thunder_storm: {
-        name: "Storm",
-        themeClass: "storm",
-        svg: `<svg viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <path d="M18 5L9 18H16L14 27L23 14H16L18 5Z" fill="#facc15" stroke="#f59e0b" stroke-width="1.2"/>
-        </svg>`
-      },
-      kraken_hunt: {
-        name: "Kraken Hunt",
-        themeClass: "kraken",
-        svg: `<svg viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <circle cx="16" cy="13" r="6.5" fill="#c084fc"/>
-          <path d="M10 19C8 23 8 26 9 27M14 19.5V27M18 19.5V27M22 19C24 23 24 26 23 27" stroke="#22d3ee" stroke-width="2.4" stroke-linecap="round"/>
-        </svg>`
-      }
-    };
-
-    let activeEventsList = [];
     let seatSlots = Array.from({ length: TOTAL_SEATS }, () => null);
     let sessionMeta = { htm: "R10", note: "X8 - 70 MENIT", map: "Tropical Grove" };
     let pointRules = { legendary: 1, mythical: 2, secret: 5, forgottens: 10, big: 1, shiny: 1, mutation: 2 };
@@ -1213,9 +1242,11 @@
       durationSec: 70 * 60,
       extraDurationSec: 5 * 60,
       endTimeMs: 0,
-      remainingSec: 70 * 60
+      remainingSec: 70 * 60,
+      finaleVisible: false
     };
     let totalCatches = 0;
+    let catchHistoryList = [];
 
     let leleState = {
       open: false,
@@ -1231,6 +1262,7 @@
 
     let voiceOn = true;
     let lastTop1Key = "";
+    let lastPodiumSig = "";
     let prevRankByKey = new Map();
     let editingIdx = null;
     let modalBinObValue = "BIN";
@@ -1246,10 +1278,10 @@
     let stackedCards = [];
     let stackSeq = 0;
 
+    // SINGLE-VOICE LOCK (hanya 1 suara aktif agar tidak pernah tabrakan)
     let lockedVoice = null;
-    let speechQueue = [];
-    let isSpeakingNow = false;
-    let lastSpeakStartedAt = 0;
+    let singleSpeechTimer = null;
+    let voiceActiveBusy = false;
 
     let rbxLookupTimer = null;
     let livePickedRobloxProfile = null;
@@ -1282,7 +1314,6 @@
       } catch (_) {}
     }
 
-    // Nada "ting-ting" dramatis di 10 detik terakhir (semua waktu)
     function playDramaticTingTing(secLeft) {
       if (!voiceOn) return;
       const pitchBoost = 1 + ((10 - Math.min(10, Math.max(1, secLeft))) * 0.03);
@@ -1293,22 +1324,20 @@
       }
     }
 
-    // Suara ketika sesi LELE dimulai
     function playLeleStartSound() {
       if (!voiceOn) return;
       [587.33, 783.99, 1046.5, 1318.5].forEach((freq, idx) => {
         playTone(freq, idx === 3 ? 0.28 : 0.12, idx === 3 ? "triangle" : "sine", 0.14, idx * 0.07);
       });
-      speakFriendly("Sesi lele dimulai!", true);
+      speakSingleVoice("Sesi lele dimulai!");
     }
 
-    // Suara ketika sesi LELE mencapai 0 detik (close/selesai)
     function playLeleEndCloseSound() {
       if (!voiceOn) return;
       [1046.5, 783.99, 587.33, 440.0].forEach((freq, idx) => {
         playTone(freq, idx === 3 ? 0.34 : 0.14, idx % 2 === 0 ? "sine" : "triangle", 0.15, idx * 0.09);
       });
-      speakFriendly("Waktu lele habis, sesi ditutup!", true);
+      speakSingleVoice("Waktu lele habis, sesi ditutup!");
     }
 
     function playButtonClickTone(kind = "default") {
@@ -1339,7 +1368,7 @@
       return /\b(id[-_]?id|indonesian|indonesia|damayanti|google indonesia)\b/i.test(`${v.lang || ""} ${v.name || ""}`);
     }
 
-    function resolveIndonesianVoice() {
+    function resolveSingleVoice() {
       if (!("speechSynthesis" in window)) return null;
       const voices = window.speechSynthesis.getVoices() || [];
       if (!voices.length) return lockedVoice;
@@ -1356,63 +1385,40 @@
 
     if ("speechSynthesis" in window) {
       window.speechSynthesis.onvoiceschanged = () => {
-        lockedVoice = resolveIndonesianVoice();
+        lockedVoice = resolveSingleVoice();
       };
     }
 
-    function drainSpeechQueue() {
-      if (!voiceOn || isSpeakingNow || !("speechSynthesis" in window)) return;
-      if (!speechQueue.length) return;
+    // Selalu membatalkan suara sebelumnya & memutar tepat 1 suara saja
+    function speakSingleVoice(text) {
+      if (!voiceOn || !text || !("speechSynthesis" in window)) return;
+      clearTimeout(singleSpeechTimer);
+      try { window.speechSynthesis.cancel(); } catch (_) {}
+      voiceActiveBusy = false;
 
-      const nextItem = speechQueue.shift();
-      const now = Date.now();
-      if (now - lastSpeakStartedAt < 450) {
-        speechQueue.unshift(nextItem);
-        setTimeout(drainSpeechQueue, 120);
-        return;
-      }
+      singleSpeechTimer = setTimeout(() => {
+        if (!voiceOn || voiceActiveBusy) return;
+        lockedVoice = resolveSingleVoice();
+        voiceActiveBusy = true;
+        try {
+          const utter = new SpeechSynthesisUtterance(text);
+          if (lockedVoice) {
+            utter.voice = lockedVoice;
+            utter.lang = lockedVoice.lang || "id-ID";
+          } else {
+            utter.lang = "id-ID";
+          }
+          utter.pitch = 1.14;
+          utter.rate = 1.04;
+          utter.volume = 1.0;
 
-      lockedVoice = resolveIndonesianVoice();
-      isSpeakingNow = true;
-      lastSpeakStartedAt = now;
-
-      try {
-        window.speechSynthesis.cancel();
-        const utter = new SpeechSynthesisUtterance(nextItem.text);
-        if (lockedVoice && isIndonesianVoice(lockedVoice)) {
-          utter.voice = lockedVoice;
+          utter.onend = () => { voiceActiveBusy = false; };
+          utter.onerror = () => { voiceActiveBusy = false; };
+          window.speechSynthesis.speak(utter);
+        } catch (_) {
+          voiceActiveBusy = false;
         }
-        utter.lang = "id-ID";
-        utter.pitch = 1.18;
-        utter.rate = 1.03;
-        utter.volume = 1.0;
-
-        utter.onend = () => {
-          isSpeakingNow = false;
-          setTimeout(drainSpeechQueue, 140);
-        };
-        utter.onerror = () => {
-          isSpeakingNow = false;
-          setTimeout(drainSpeechQueue, 140);
-        };
-
-        window.speechSynthesis.speak(utter);
-      } catch (_) {
-        isSpeakingNow = false;
-      }
-    }
-
-    function speakFriendly(text, urgent = false) {
-      if (!voiceOn || !text) return;
-      if (urgent) {
-        speechQueue = [{ text }];
-        isSpeakingNow = false;
-        try { if ("speechSynthesis" in window) window.speechSynthesis.cancel(); } catch (_) {}
-        drainSpeechQueue();
-        return;
-      }
-      speechQueue = [{ text }];
-      drainSpeechQueue();
+      }, 90);
     }
 
     function playTingTingTing() {
@@ -1633,24 +1639,6 @@
       }, 280);
     });
 
-    function renderActiveEventsDock() {
-      const dock = document.getElementById("activeEventsDock");
-      dock.innerHTML = "";
-      const visible = activeEventsList.slice(-MAX_ACTIVE_EVENTS);
-      if (!visible.length) {
-        dock.innerHTML = `<span style="font-size:10.5px;color:#64748b;padding:0 4px;">No Event</span>`;
-        return;
-      }
-      visible.forEach((ev) => {
-        const meta = EVENT_CATALOG[ev.id] || EVENT_CATALOG.meteor_shower;
-        const slot = document.createElement("div");
-        slot.className = `event-logo-slot ${meta.themeClass}`;
-        slot.title = `${ev.name || meta.name} (${ev.detectedAt || "Aktif"})`;
-        slot.innerHTML = meta.svg;
-        dock.appendChild(slot);
-      });
-    }
-
     function computeEffectiveRemaining() {
       if (timerState.status === "RUNNING") {
         const targetEnd = Number(timerState.endTimeMs) || (Date.now() + (Number(timerState.remainingSec) || 0) * 1000);
@@ -1727,7 +1715,7 @@
         if (rem === m.sec && !announcedMarks.has(m.sec)) {
           announcedMarks.add(m.sec);
           playAlertChime();
-          speakFriendly(m.msg, true);
+          speakSingleVoice(m.msg);
         }
       }
     }
@@ -1760,10 +1748,12 @@
       void finale.offsetWidth;
       finale.classList.add("show");
       playApplauseCheer();
-      speakFriendly("Yeeaaay! Waktu Galatama selesai! Selamat buat para juara!", true);
+      speakSingleVoice("Waktu Galatama selesai! Selamat buat para juara!");
     }
 
     document.getElementById("btnBackBoard").onclick = () => {
+      timerState.finaleVisible = false;
+      safeSetDb("galtam/session/timer/finaleVisible", false);
       document.getElementById("grandFinale").classList.remove("show");
     };
 
@@ -1816,7 +1806,6 @@
     function render() {
       const oldRects = captureRowRects();
       renderClock();
-      renderActiveEventsDock();
 
       document.getElementById("pillHtm").textContent = `HTM: ${sessionMeta.htm || "R10"}`;
       document.getElementById("pillNote").textContent = sessionMeta.note || "X8 - 70 MENIT";
@@ -1835,10 +1824,19 @@
       if (timerState.status === "RUNNING" && top1 && top1.key !== lastTop1Key) {
         if (lastTop1Key !== "") {
           playAlertChime();
-          speakFriendly(`Keren banget! ${top1.displayName} sekarang di posisi 1!`);
+          speakSingleVoice(`${top1.displayName} Nomor 1 nih`);
         }
         lastTop1Key = top1.key;
       }
+
+      const nextPodiumSig = [1, 2, 3]
+        .map((pos) => {
+          const item = ranked[pos - 1];
+          return item ? `${item.key}:${Number(item.points) || 0}` : `empty:${pos}`;
+        })
+        .join("|");
+      const podiumChanged = lastPodiumSig !== "" && lastPodiumSig !== nextPodiumSig;
+      lastPodiumSig = nextPodiumSig;
 
       [1, 2, 3].forEach((pos) => {
         const card = document.getElementById(`pod-${pos}`);
@@ -1857,6 +1855,13 @@
           img.onclick = () => openProfile(p);
         } else {
           img.style.display = "none";
+        }
+
+        if (podiumChanged) {
+          card.classList.remove("podium-3d-flip");
+          void card.offsetWidth;
+          card.classList.add("podium-3d-flip");
+          setTimeout(() => card.classList.remove("podium-3d-flip"), 760);
         }
       });
 
@@ -2079,6 +2084,69 @@
       safeSetDb("galtam/session/meta/htm", val);
       document.getElementById("htmModal").classList.remove("show");
       render();
+    };
+
+    function renderHistoryModal() {
+      const listEl = document.getElementById("historyList");
+      const countEl = document.getElementById("historyCountLabel");
+      const sorted = [...catchHistoryList].sort((a, b) => (Number(b.createdAt) || 0) - (Number(a.createdAt) || 0));
+      countEl.textContent = `${sorted.length} tangkapan`;
+
+      if (!sorted.length) {
+        listEl.innerHTML = `<div style="color:#94a3b8;padding:12px;">Belum ada riwayat tangkapan tercatat.</div>`;
+        return;
+      }
+
+      listEl.innerHTML = "";
+      sorted.forEach((item) => {
+        const row = document.createElement("div");
+        row.className = "history-item";
+
+        const left = document.createElement("div");
+        left.className = "history-item-left";
+
+        const thumb = document.createElement("div");
+        thumb.className = "history-thumb";
+        if (item.imageUrl) {
+          const img = document.createElement("img");
+          img.alt = item.fish || "Fish";
+          img.onerror = () => { thumb.textContent = "🐟"; };
+          img.src = item.imageUrl;
+          thumb.appendChild(img);
+        } else {
+          thumb.textContent = "🐟";
+        }
+
+        const timeStr = item.createdAt
+          ? new Date(Number(item.createdAt)).toLocaleTimeString("id-ID", { hour: "2-digit", minute: "2-digit", second: "2-digit" })
+          : "--:--:--";
+        const rarityTxt = item.rarity ? ` | Rarity : ${item.rarity}` : "";
+        const weightTxt = item.weight && item.weight !== "-" ? ` | ${item.weight}` : "";
+        const imgLabel = item.imageUrl ? "ada" : "tidak ada";
+
+        const textWrap = document.createElement("div");
+        textWrap.style.minWidth = "0";
+        textWrap.innerHTML = `
+          <div style="color:#f8fafc;font-weight:700;word-break:break-word;">[${timeStr}] ${item.player || "-"} | ${item.fish || "-"}${rarityTxt}${weightTxt} | total : +${Number(item.points) || 0} pts (img : ${imgLabel})</div>
+        `;
+
+        left.append(thumb, textWrap);
+
+        const ptsBadge = document.createElement("div");
+        ptsBadge.className = "history-pts-tag";
+        ptsBadge.textContent = `+${Number(item.points) || 0} pts`;
+
+        row.append(left, ptsBadge);
+        listEl.appendChild(row);
+      });
+    }
+
+    document.getElementById("btnOpenHistoryLog").onclick = () => {
+      renderHistoryModal();
+      document.getElementById("historyModal").classList.add("show");
+    };
+    document.getElementById("btnCloseHistoryModal").onclick = () => {
+      document.getElementById("historyModal").classList.remove("show");
     };
 
     function buildPlayerDropdown() {
@@ -2314,7 +2382,7 @@
       seatSlots[editingIdx] = payload;
       safeSetDb(`galtam/session/seats/${editingIdx}`, payload);
       document.getElementById("seatModal").classList.remove("show");
-      speakFriendly(`${finalName} terdaftar di kursi ${seatNumber}`);
+      speakSingleVoice(`${finalName} terdaftar di kursi ${seatNumber}`);
       render();
     };
 
@@ -2355,7 +2423,8 @@
           durationSec: sec,
           extraDurationSec: extraSec,
           remainingSec: sec,
-          endTimeMs: 0
+          endTimeMs: 0,
+          finaleVisible: false
         };
         safeSetDb("galtam/session/timer", timerState);
         renderClock();
@@ -2373,13 +2442,14 @@
         durationSec: Number(timerState.durationSec) || rem,
         extraDurationSec: extraSec,
         remainingSec: rem,
-        endTimeMs: Date.now() + rem * 1000
+        endTimeMs: Date.now() + rem * 1000,
+        finaleVisible: false
       };
       safeSetDb("galtam/session/timer", timerState);
       renderClock();
       triggerStartFullEffect();
       playStartFanfare();
-      speakFriendly("Waktu dimulai! Selamat memancing semuanya!", true);
+      speakSingleVoice("Waktu dimulai! Selamat memancing semuanya!");
     };
 
     document.getElementById("btnPause").onclick = () => {
@@ -2416,7 +2486,8 @@
         durationSec: dur,
         extraDurationSec: extraSec,
         remainingSec: dur,
-        endTimeMs: 0
+        endTimeMs: 0,
+        finaleVisible: false
       };
       safeSetDb("galtam/session/timer", timerState);
       renderClock();
@@ -2424,6 +2495,7 @@
 
     document.getElementById("btnResetPlayers").onclick = () => {
       lastTop1Key = "";
+      lastPodiumSig = "";
       prevRankByKey.clear();
       seatSlots = Array.from({ length: TOTAL_SEATS }, () => null);
       totalCatches = 0;
@@ -2436,7 +2508,8 @@
       voiceOn = !voiceOn;
       e.target.textContent = `Suara: ${voiceOn ? "ON" : "OFF"}`;
       if (!voiceOn) {
-        speechQueue = [];
+        clearTimeout(singleSpeechTimer);
+        voiceActiveBusy = false;
         try { if ("speechSynthesis" in window) window.speechSynthesis.cancel(); } catch (_) {}
       }
     };
@@ -2453,16 +2526,14 @@
       stackedCards = [];
     }
 
-    function layoutStackedCards() {
+    function refreshStackedCardsVisual() {
       const total = stackedCards.length;
       stackedCards.forEach((entry, idx) => {
-        const depthFromTop = total - 1 - idx;
-        const yOffset = -depthFromTop * 14;
-        const scale = Math.max(0.88, 1 - depthFromTop * 0.04);
-        const opacity = Math.max(0.45, 1 - depthFromTop * 0.22);
+        const isLatest = idx === total - 1;
+        entry.el.classList.toggle("latest-card", isLatest);
         entry.el.style.zIndex = String(1000 + idx);
-        entry.el.style.transform = `translate3d(0, ${yOffset}px, 0) scale(${scale})`;
-        entry.el.style.opacity = String(opacity);
+        entry.el.style.opacity = isLatest ? "1" : "0.94";
+        entry.el.style.transform = "none";
       });
     }
 
@@ -2491,10 +2562,10 @@
       infoDiv.style.flex = "1";
       infoDiv.style.minWidth = "0";
       infoDiv.innerHTML = `
-        <div style="font-weight:900;font-size:13.5px;">${item.player || "-"}</div>
-        <div style="font-size:11.5px;color:#e2e8f0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${item.fish || "-"} • ${item.rarity || ""}</div>
-        <div style="font-weight:900;font-size:14.5px;color:#4ade80;">+${item.points || 0} pts</div>
-        <div style="font-size:10.5px;color:#cbd5e1;">Weight: ${item.weight || "-"} | Chance: ${item.chance || "-"}${locSuffix}</div>
+        <div style="font-weight:900;font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${item.player || "-"}</div>
+        <div style="font-size:11px;color:#e2e8f0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${item.fish || "-"} • ${item.rarity || ""}</div>
+        <div style="font-weight:900;font-size:13.5px;color:#4ade80;">+${item.points || 0} pts</div>
+        <div style="font-size:10px;color:#cbd5e1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">Weight: ${item.weight || "-"} | Chance: ${item.chance || "-"}${locSuffix}</div>
       `;
 
       card.append(imgBox, infoDiv);
@@ -2505,29 +2576,28 @@
         if (idx !== -1) {
           clearTimeout(stackedCards[idx].timer);
           stackedCards.splice(idx, 1);
-          layoutStackedCards();
+          refreshStackedCardsVisual();
         }
         card.style.opacity = "0";
-        card.style.transform = "translate3d(0, -24px, 0) scale(0.92)";
         setTimeout(() => {
           if (card.parentNode) card.parentNode.removeChild(card);
-        }, 240);
+        }, 200);
       };
 
       const entry = {
         id,
         el: card,
-        timer: setTimeout(dismiss, 2700)
+        timer: setTimeout(dismiss, 3400)
       };
 
       stackedCards.push(entry);
-      if (stackedCards.length > 4) {
+      if (stackedCards.length > MAX_STACKED_CATCHES) {
         const oldest = stackedCards.shift();
         clearTimeout(oldest.timer);
         if (oldest.el && oldest.el.parentNode) oldest.el.parentNode.removeChild(oldest.el);
       }
 
-      layoutStackedCards();
+      refreshStackedCardsVisual();
       playTingTingTing();
     }
 
@@ -2538,7 +2608,7 @@
       if (key && processedCatchKeys.has(key)) return;
       if (key) {
         processedCatchKeys.add(key);
-        if (processedCatchKeys.size > 300) {
+        if (processedCatchKeys.size > 400) {
           const first = processedCatchKeys.values().next().value;
           processedCatchKeys.delete(first);
         }
@@ -2595,13 +2665,22 @@
 
         const ranked = render();
         renderClock();
-        if (timerState.status === "FINISHED") openGrandFinale(ranked);
+
+        if (timerState.status === "FINISHED") {
+          if (timerState.finaleVisible === false) {
+            document.getElementById("grandFinale").classList.remove("show");
+          } else {
+            openGrandFinale(ranked);
+          }
+        }
       });
 
-      db.ref("galtam/activeEvents").on("value", (snap) => {
-        const val = snap.val();
-        activeEventsList = Array.isArray(val) ? val : (val ? Object.values(val) : []);
-        renderActiveEventsDock();
+      db.ref("galtam/catches").limitToLast(100).on("value", (snap) => {
+        const raw = snap.val() || {};
+        catchHistoryList = Object.entries(raw).map(([k, v]) => ({ id: k, ...(v || {}) }));
+        if (document.getElementById("historyModal").classList.contains("show")) {
+          renderHistoryModal();
+        }
       });
 
       db.ref("galtam/catches").limitToLast(1).on("child_added", (snap) => {
@@ -2632,14 +2711,15 @@
               status: "RUNNING",
               phase: "EXTRA_TIME",
               remainingSec: extraSec,
-              endTimeMs: Date.now() + extraSec * 1000
+              endTimeMs: Date.now() + extraSec * 1000,
+              finaleVisible: false
             };
             safeSetDb("galtam/session/timer", timerState);
             playAlertChime();
-            speakFriendly("Waktu utama habis! Masuk ke Extra Time khusus peserta BIN!", true);
+            speakSingleVoice("Waktu utama habis! Masuk ke Extra Time khusus peserta BIN!");
             renderClock();
           } else {
-            timerState = { ...timerState, status: "FINISHED", remainingSec: 0, endTimeMs: 0 };
+            timerState = { ...timerState, status: "FINISHED", remainingSec: 0, endTimeMs: 0, finaleVisible: true };
             safeSetDb("galtam/session/timer", timerState);
             openGrandFinale(render());
           }
